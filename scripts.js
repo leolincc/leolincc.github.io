@@ -38,16 +38,22 @@ const ThemeManager = {
   init() {
     const savedTheme = localStorage.getItem('theme');
     const currentHour = new Date().getHours();
-    const isNightTime = currentHour < 6 || currentHour > 18;
+    const isNightTime = currentHour < 6 || currentHour >= 18;
+    
+    console.log('Theme init:', { savedTheme, currentHour, isNightTime });
     
     let theme;
     
     if (savedTheme) {
       // User has manually set a preference
       theme = savedTheme;
+      console.log('Using saved theme:', theme);
     } else {
       // Auto-detect based on time
       theme = isNightTime ? 'night' : 'day';
+      console.log('Auto-detected theme:', theme);
+      // Save the auto-detected theme
+      localStorage.setItem('theme', theme);
     }
     
     this.setTheme(theme);
@@ -66,6 +72,7 @@ const ThemeManager = {
       });
 
       localStorage.setItem('theme', theme);
+      console.log('Theme set to:', theme);
     } catch (error) {
       console.error('Error setting theme:', error);
     }
@@ -90,20 +97,24 @@ function setTheme(theme) {
 function toggleTheme() {
   ThemeManager.toggle();
 }
+
   
 // Auto theme switching based on time
 function checkTimeAndUpdateTheme() {
   const savedTheme = localStorage.getItem('theme');
-  if (savedTheme) return; // Don't auto-switch if user has manually set a preference
-  
   const currentHour = new Date().getHours();
-  const isNightTime = currentHour < 6 || currentHour > 18;
+  const isNightTime = currentHour < 6 || currentHour >= 18;
   const currentTheme = document.documentElement.getAttribute('data-theme');
   
-  if (isNightTime && currentTheme !== 'night') {
-    ThemeManager.setTheme('night');
-  } else if (!isNightTime && currentTheme !== 'day') {
-    ThemeManager.setTheme('day');
+  console.log('Time check:', { savedTheme, currentHour, isNightTime, currentTheme });
+  
+  // Only auto-switch if user hasn't manually set a preference
+  if (!savedTheme) {
+    const expectedTheme = isNightTime ? 'night' : 'day';
+    if (currentTheme !== expectedTheme) {
+      console.log('Auto-switching to:', expectedTheme);
+      ThemeManager.setTheme(expectedTheme);
+    }
   }
 }
 
@@ -132,9 +143,23 @@ function handleScrollEffect() {
   }
 }
 
+// Test function to check time logic
+function testTimeLogic() {
+  const currentHour = new Date().getHours();
+  const isNightTime = currentHour < 6 || currentHour >= 18;
+  console.log('Current time test:', {
+    hour: currentHour,
+    isNightTime: isNightTime,
+    shouldBeNight: isNightTime ? 'YES' : 'NO'
+  });
+}
+
 // Initialize everything when page loads
 document.addEventListener('DOMContentLoaded', function() {
   try {
+    // Test time logic
+    testTimeLogic();
+    
     // Initialize theme
     ThemeManager.init();
     

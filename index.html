@@ -4,56 +4,49 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Chia-Chun Lin (林家均) - Firmware Engineer & ML Researcher</title>
+    <title>Chia-Chun Lin (林家均) </title>
     <meta name="description" content="Chia-Chun Lin - Firmware Engineer at Silicon Motion, ML Researcher specializing in reinforcement learning and change detection">
     <meta name="keywords" content="firmware engineer, machine learning, reinforcement learning, embedded systems, Silicon Motion">
     <meta name="author" content="Chia-Chun Lin">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://leolincc.github.io/">
     
-    <!-- Preload critical resources -->
-    <link rel="preload" href="style.css" as="style">
-    <link rel="preload" href="scripts.js" as="script">
-    
-    <!-- Stylesheets -->
+     <!-- Preload critical resources -->
+     <link rel="preload" href="style.css" as="style">
+     <link rel="preload" href="scripts.js" as="script">
+     
+     <!-- MathJax for LaTeX rendering -->
+     <script>
+       MathJax = {
+         tex: {
+           inlineMath: [['$', '$'], ['\\(', '\\)']],
+           displayMath: [['$$', '$$'], ['\\[', '\\]']],
+           packages: {'[+]': ['fontawesome5']}
+         },
+         options: {
+           skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+         },
+         loader: {
+           load: ['[tex]/fontawesome5']
+         },
+         startup: {
+           ready: function () {
+             MathJax.startup.defaultReady();
+             console.log('MathJax is loaded, but fontawesome5 may not be available');
+           }
+         }
+       };
+     </script>
+     <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+     
+     <!-- Fallback: Use regular FontAwesome icons -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+     
+     <!-- Stylesheets -->
     <link rel="stylesheet" type="text/css" href="style.css" />
   </head>
   <body>
-    <nav id="desktop-nav" role="navigation" aria-label="Main navigation">
-      <div class="logo">Chia-Chun Lin</div>
-      <div>
-        <ul class="nav-links">
-          <li><a href="#about" aria-label="About section">About</a></li>
-          <li><a href="#news" aria-label="News section">News</a></li>
-          <li><a href="#education" aria-label="Education section">Education</a></li>
-          <li><a href="#research" aria-label="Research section">Research</a></li>
-          <li><a href="#projects" aria-label="Projects section">Projects</a></li>
-          <li><a href="#contact" aria-label="Contact section">Contact</a></li>
-        </ul>
-      </div>
-    </nav>
-    <nav id="hamburger-nav" role="navigation" aria-label="Mobile navigation">
-      <button class="theme-toggle" onclick="toggleTheme()" id="theme-toggle" aria-label="Toggle dark mode">
-        <span id="theme-icon" aria-hidden="true">🌙</span>
-      </button>
-      <div class="logo" id="nav-logo">Chia-Chun Lin</div>
-      <div class="dynamic-name" id="dynamic-name"></div>
-      <div class="hamburger-menu">
-        <button class="hamburger-icon" onclick="toggleMenu()" aria-label="Toggle navigation menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-        <div class="menu-links" role="menu">
-          <li role="none"><a href="#about" onclick="toggleMenu()" role="menuitem">About</a></li>
-          <li role="none"><a href="#news" onclick="toggleMenu()" role="menuitem">News</a></li>
-          <li role="none"><a href="#education" onclick="toggleMenu()" role="menuitem">Education</a></li>
-          <li role="none"><a href="#research" onclick="toggleMenu()" role="menuitem">Research</a></li>
-          <li role="none"><a href="#projects" onclick="toggleMenu()" role="menuitem">Projects</a></li>
-          <li role="none"><a href="#contact" onclick="toggleMenu()" role="menuitem">Contact</a></li>
-        </div>
-      </div>
-    </nav>
     <!-- Main Content Layout -->
     <div class="main-layout">
       <!-- Left Sidebar (30%) -->
@@ -61,42 +54,44 @@
         <div class="profile-info">
           <div class="profile-image">
             <img src="./assets/profile-pic.png" alt="Chia-Chun Lin profile picture" width="120" height="120" />
-          </div>
+      </div>
           <h1 class="name">Chia-Chun Lin</h1>
           <h2 class="chinese-name">林家均</h2>
-          <p class="location">Taiwan 🇹🇼</p>
           
-          <!-- Action Buttons -->
-          <div class="action-buttons">
-            <a href="./assets/resume.pdf" class="btn btn-cv" target="_blank" rel="noopener noreferrer" aria-label="Download CV">
-              <span class="btn-icon">📄</span>
-              CV
-            </a>
-            <a href="https://linkedin.com/in/chia-chun-lin-80501621b" class="btn btn-linkedin" target="_blank" rel="noopener noreferrer" aria-label="Visit LinkedIn">
-              <span class="btn-icon">💼</span>
-              LinkedIn
-            </a>
-            <a href="https://github.com/leolincc" class="btn btn-github" target="_blank" rel="noopener noreferrer" aria-label="Visit GitHub">
-              <span class="btn-icon">💻</span>
-              GitHub
-            </a>
+           <!-- Action Buttons -->
+           <div class="action-buttons">
+             <a href="./assets/resume.pdf" class="btn btn-cv" target="_blank" rel="noopener noreferrer" aria-label="Download CV">
+               <span class="btn-text">CV</span>
+             </a>
+             <a href="#" class="btn btn-education" aria-label="Education">
+               <i class="fas fa-graduation-cap"></i>
+             </a>
+             <a href="https://github.com/leolincc" class="btn btn-github" target="_blank" rel="noopener noreferrer" aria-label="Visit GitHub">
+               <i class="fab fa-github"></i>
+             </a>
+             <a href="https://linkedin.com/in/chia-chun-lin-80501621b" class="btn btn-linkedin" target="_blank" rel="noopener noreferrer" aria-label="Visit LinkedIn">
+               <i class="fab fa-linkedin"></i>
+             </a>
+           </div>
+          
+          <!-- Location -->
+          <div class="location-section">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Taiwan 🇹🇼</span>
           </div>
           
           <!-- Email Display -->
           <div class="email-section">
-            <p class="email-label">Email:</p>
-            <p class="email-address">leolincc26@gmail.com</p>
+            <i class="fas fa-envelope"></i>
+            <span>leolincc26@gmail.com</span>
           </div>
         </div>
       </aside>
       
       <!-- Right Content Area (70%) -->
       <div class="content-area">
-        <!-- Top Bar in Right Area -->
+        <!-- Top Navigation Bar -->
         <nav class="content-topbar" role="navigation" aria-label="Content navigation">
-          <button class="theme-toggle" onclick="toggleTheme()" id="content-theme-toggle" aria-label="Toggle dark mode">
-            <span id="content-theme-icon" aria-hidden="true">🌙</span>
-          </button>
           <div class="topbar-nav">
             <ul class="topbar-links">
               <li><a href="#about" aria-label="About section">About</a></li>
@@ -104,176 +99,200 @@
               <li><a href="#education" aria-label="Education section">Education</a></li>
               <li><a href="#research" aria-label="Research section">Research</a></li>
               <li><a href="#projects" aria-label="Projects section">Projects</a></li>
-              <li><a href="#contact" aria-label="Contact section">Contact</a></li>
+              <li>
+                <button class="theme-toggle" onclick="toggleTheme()" id="content-theme-toggle" aria-label="Toggle dark mode">
+                  <span id="content-theme-icon" aria-hidden="true">🌙</span>
+                </button>
+              </li>
             </ul>
           </div>
+          <button class="hamburger-icon" onclick="toggleMenu()" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div class="menu-links" role="menu">
+            <li role="none"><a href="#about" onclick="toggleMenu()" role="menuitem">About</a></li>
+            <li role="none"><a href="#news" onclick="toggleMenu()" role="menuitem">News</a></li>
+            <li role="none"><a href="#education" onclick="toggleMenu()" role="menuitem">Education</a></li>
+            <li role="none"><a href="#research" onclick="toggleMenu()" role="menuitem">Research</a></li>
+            <li role="none"><a href="#projects" onclick="toggleMenu()" role="menuitem">Projects</a></li>
+            <li role="none">
+              <button class="theme-toggle" onclick="toggleMenu(); toggleTheme();" aria-label="Toggle dark mode">
+                <span aria-hidden="true">🌙</span>
+              </button>
+            </li>
+          </div>
         </nav>
-        <!-- Main Content -->
-        <main class="main-content">
-          <section id="about" aria-labelledby="about-title">
-            <h1 id="about-title" class="section-title">About Me</h1>
-            <div class="about-content">
-              <p>
-                I'm a firmware and machine learning enthusiast with a master's degree in Communication Engineering from <em>National Yang Ming Chiao Tung University (NYCU)</em>, Taiwan. 
-              </p>
-              <p>
-                My research focused on <strong>reinforcement learning</strong> and <strong>change detection</strong>, where I developed a novel piecewise stationary restless bandit model and a low-complexity adaptive algorithm for resource allocation in non-stationary communication systems. This experience deepened my understanding of optimization, probability theory, and algorithmic design.
-              </p>
-              <p>
-                I will soon begin my career as an <strong>Enterprise SSD Front-End Firmware Engineer</strong> at <em>Silicon Motion</em>, where I aim to bridge theoretical modeling with practical system implementation. I'm particularly interested in embedded systems, NVMe protocol design, and performance optimization at the firmware level.
-              </p>
-              <p>
-                Beyond work, I enjoy exploring side projects in machine learning, signal processing, and system programming. I'm passionate about learning from talented people, writing efficient code, and continuously improving my technical depth.
-              </p>
-              <blockquote>
-                If you share similar interests or are working on related projects, feel free to connect with me!
-              </blockquote>
-            </div>
-          </section>
+         <!-- Main Content -->
+         <main class="main-content">
+           <!-- About Section -->
+           <section id="about" aria-labelledby="about-title">
+             <h1 id="about-title" class="section-title">About Me</h1>
+             <div class="about-content">
+               <p>
+                 I'm a firmware and machine learning enthusiast with a master's degree in Communication Engineering from <em>National Yang Ming Chiao Tung University (NYCU)</em>, Taiwan. 
+               </p>
+               <p>
+                 My research focused on <strong>reinforcement learning</strong> and <strong>change detection</strong>, where I developed a novel piecewise stationary restless bandit model and a low-complexity adaptive algorithm for resource allocation in non-stationary communication systems. This experience deepened my understanding of optimization, probability theory, and algorithmic design.
+               </p>
+               <p>
+                 I will soon begin my career as an <strong>Enterprise SSD Front-End Firmware Engineer</strong> at <em>Silicon Motion</em>, where I aim to bridge theoretical modeling with practical system implementation. I'm particularly interested in embedded systems, NVMe protocol design, and performance optimization at the firmware level.
+               </p>
+               <p>
+                 Beyond work, I enjoy exploring side projects in machine learning, signal processing, and system programming. I'm passionate about learning from talented people, writing efficient code, and continuously improving my technical depth.
+               </p>
+               <blockquote>
+                 If you share similar interests or are working on related projects, feel free to connect with me!
+               </blockquote>
+             </div>
+           </section>
+
+           <!-- Education Section -->
+           <section id="education" aria-labelledby="education-title">
+             <h1 id="education-title" class="section-title">Education</h1>
+             <div class="education-timeline">
+               <div class="timeline-item">
+                 <div class="timeline-icon">🎓</div>
+                 <div class="timeline-content">
+                   <div class="timeline-date">Sep 2022 - Dec 2024</div>
+                   <h3>M.Sc. in Communication Engineering</h3>
+                   <p><em>National Yang Ming Chiao Tung University (NYCU)</em>, Taiwan</p>
+                   <p>Research focus: Reinforcement Learning, Multi-arm Bandit, Change Detection</p>
+                 </div>
+               </div>
+               
+                 <div class="timeline-item">
+                   <div class="timeline-icon">🎓</div>
+                   <div class="timeline-content">
+                     <div class="timeline-date">Sep 2018 - Jun 2022</div>
+                     <h3>B.Sc. in Communication Engineering</h3>
+                     <p><em>National Taipei University</em>, Taiwan</p>
+                     <p>Focus: Software Engineering, Data Structures, Algorithms</p>
+                   </div>
+                 </div>
+             </div>
+           </section>
             
-          <section id="news" aria-labelledby="news-title">
-            <h1 id="news-title" class="section-title">🗞️ News</h1>
-            <div class="news-container">
-              <article class="news-item">
-                <time class="news-date" datetime="2024-12">Dec 2024</time>
-                <span class="news-content">🎓 Graduated with M.Sc. in Communication Engineering from National Yang Ming Chiao Tung University</span>
-              </article>
-              <article class="news-item">
-                <time class="news-date" datetime="2024-11">Nov 2024</time>
-                <span class="news-content">🚀 Starting position as Enterprise SSD Front-End Firmware Engineer at Silicon Motion</span>
-              </article>
-              <article class="news-item">
-                <time class="news-date" datetime="2024-09">Sep 2024</time>
-                <span class="news-content">📚 Completed research on piecewise stationary restless bandit algorithms</span>
-              </article>
-              <article class="news-item">
-                <time class="news-date" datetime="2024-06">Jun 2024</time>
-                <span class="news-content">🎯 Developed novel adaptive algorithm for resource allocation in non-stationary communication systems</span>
-              </article>
-            </div>
-          </section>
-            
-          <section id="education" aria-labelledby="education-title">
-            <h1 id="education-title" class="section-title">Education</h1>
-            <div class="education-container">
-              <article class="education-item">
-                <time class="education-date" datetime="2022-09/2024-12">Sep 2022 - Dec 2024</time>
-                <div class="education-details">
-                  <h3>M.Sc. in Communication Engineering</h3>
-                  <p><em>National Yang Ming Chiao Tung University (NYCU)</em>, Taiwan</p>
-                  <p>Research focus: Reinforcement Learning, Multi-arm Bandit, Change Detection</p>
-                </div>
-              </article>
-              <article class="education-item">
-                <time class="education-date" datetime="2018-09/2022-06">Sep 2018 - Jun 2022</time>
-                <div class="education-details">
-                  <h3>B.Sc. in Computer Science</h3>
-                  <p><em>National Taipei University</em>, Taiwan</p>
-                  <p>Focus: Software Engineering, Data Structures, Algorithms</p>
-                </div>
-              </article>
-            </div>
-          </section>
+           <section id="news" aria-labelledby="news-title">
+             <h1 id="news-title" class="section-title">🗞️ News</h1>
+             <div class="news-content">
+               <div class="news-bulletin">
+                 <div class="news-item">
+                   <div class="news-date">Oct 2022 - Dec 2024</div>
+                   <div class="news-text">🔬 Graduate Research Assistant at National Yang Ming Chiao Tung University (NYCU) - Part-time, Taiwan · Hybrid</div>
+                 </div>
+                 
+                 <div class="news-item">
+                   <div class="news-date">Mar 2022 - Jun 2022</div>
+                   <div class="news-text">🔬 Undergraduate Research Assistant at National Taipei University - Part-time, Taiwan · Hybrid, Advisor: Yu-Pin Hsu</div>
+                 </div>
+                 
+                 <div class="news-item">
+                   <div class="news-date">Jul 2021 - Feb 2022</div>
+                   <div class="news-text">🔬 Research Study Assistant at Ministry of Science and Technology (Taiwan) - Part-time, Taiwan · Remote, Project: Adversarial bandit in communication interference and attack jamming</div>
+                 </div>
+                 
+                 <div class="news-item">
+                   <div class="news-date">Nov 2024</div>
+                   <div class="news-text">🚀 Starting position as Enterprise SSD Front-End Firmware Engineer at Silicon Motion</div>
+                 </div>
+                 
+                 <div class="news-item">
+                   <div class="news-date">Dec 2024</div>
+                   <div class="news-text">🎓 Successfully graduated with M.Sc. in Communication Engineering from National Yang Ming Chiao Tung University (NYCU), Taiwan</div>
+                 </div>
+               </div>
+             </div>
+           </section>
             
           <section id="research" aria-labelledby="research-title">
             <h1 id="research-title" class="section-title">Selected Research</h1>
-            <div class="research-container">
-              <article class="research-item">
-                <header class="research-header">
-                  <h3>Piecewise Stationary Restless Bandit for Resource Allocation</h3>
-                  <div class="research-meta">
-                    <time class="research-date" datetime="2024-12">Dec 2024</time>
-                    <span class="research-status">Master's Thesis</span>
+            <div class="research-content">
+              <div class="research-timeline">
+                <div class="timeline-item">
+                  <div class="timeline-icon">🔬</div>
+                  <div class="timeline-content">
+                    <div class="timeline-date">Dec 2024</div>
+                    <h3>Piecewise Stationary Restless Bandit for Resource Allocation</h3>
+                    <p><em>Master's Thesis</em></p>
+                    <p>Developed a novel piecewise stationary restless bandit model and a low-complexity adaptive algorithm for resource allocation in non-stationary communication systems. The algorithm addresses the challenge of change detection in dynamic environments while maintaining computational efficiency.</p>
+                    <div class="research-tags">
+                      <span class="tag">#Reinforcement Learning</span>
+                      <span class="tag">#Multi-arm Bandit</span>
+                      <span class="tag">#Change Detection</span>
+                      <span class="tag">#Resource Allocation</span>
+                    </div>
                   </div>
-                </header>
-                <div class="research-authors">
-                  <strong>Chia-Chun Lin</strong>, Advisor: Prof. [Advisor Name]
                 </div>
-                <div class="research-abstract">
-                  <p>
-                    Developed a novel piecewise stationary restless bandit model and a low-complexity adaptive algorithm for resource allocation in non-stationary communication systems. The algorithm addresses the challenge of change detection in dynamic environments while maintaining computational efficiency.
-                  </p>
-                </div>
-                <div class="research-tags">
-                  <span class="tag">#Reinforcement Learning</span>
-                  <span class="tag">#Multi-arm Bandit</span>
-                  <span class="tag">#Change Detection</span>
-                  <span class="tag">#Resource Allocation</span>
-                </div>
-              </article>
-
-              <article class="research-item">
-                <header class="research-header">
-                  <h3>Adaptive Algorithms for Non-stationary Communication Systems</h3>
-                  <div class="research-meta">
-                    <time class="research-date" datetime="2024-09">Sep 2024</time>
-                    <span class="research-status">Research Project</span>
+                
+                <div class="timeline-item">
+                  <div class="timeline-icon">📡</div>
+                  <div class="timeline-content">
+                    <div class="timeline-date">Sep 2024</div>
+                    <h3>Adaptive Algorithms for Non-stationary Communication Systems</h3>
+                    <p><em>Research Project</em></p>
+                    <p>Investigated the application of restless bandit algorithms in wireless communication systems, focusing on OFDM and MIMO technologies. Developed theoretical frameworks for handling non-stationary environments in communication resource allocation.</p>
+                    <div class="research-tags">
+                      <span class="tag">#Wireless Communication</span>
+                      <span class="tag">#Signal Processing</span>
+                      <span class="tag">#Optimization</span>
+                    </div>
                   </div>
-                </header>
-                <div class="research-abstract">
-                  <p>
-                    Investigated the application of restless bandit algorithms in wireless communication systems, focusing on OFDM and MIMO technologies. Developed theoretical frameworks for handling non-stationary environments in communication resource allocation.
-                  </p>
                 </div>
-                <div class="research-tags">
-                  <span class="tag">#Wireless Communication</span>
-                  <span class="tag">#Signal Processing</span>
-                  <span class="tag">#Optimization</span>
-                </div>
-              </article>
+              </div>
             </div>
           </section>
             
           <section id="projects" aria-labelledby="projects-title">
             <h1 id="projects-title" class="section-title">Side Projects</h1>
-            <div class="projects-container">
-              <article class="project-item">
-                <h3>Machine Learning Algorithms Implementation</h3>
-                <p>Implementation of various bandit algorithms including UCB, Thompson Sampling, and EXP3 for educational purposes.</p>
-                <div class="project-links">
-                  <a href="https://github.com/leolincc" class="btn btn-outline" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <div class="projects-content">
+              <div class="projects-timeline">
+                <div class="timeline-item">
+                  <div class="timeline-icon">🤖</div>
+                  <div class="timeline-content">
+                    <div class="timeline-date">2024</div>
+                    <h3>Machine Learning Algorithms Implementation</h3>
+                    <p><em>Educational Project</em></p>
+                    <p>Implementation of various bandit algorithms including UCB, Thompson Sampling, and EXP3 for educational purposes. Developed comprehensive testing frameworks and performance analysis tools.</p>
+                    <div class="project-links">
+                      <a href="https://github.com/leolincc" class="btn btn-outline" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                  </div>
                 </div>
-              </article>
-              <article class="project-item">
-                <h3>Signal Processing Tools</h3>
-                <p>Python tools for digital signal processing including DFT, FFT implementations and wireless communication simulations.</p>
-                <div class="project-links">
-                  <a href="https://github.com/leolincc" class="btn btn-outline" target="_blank" rel="noopener noreferrer">GitHub</a>
+                
+                <div class="timeline-item">
+                  <div class="timeline-icon">📡</div>
+                  <div class="timeline-content">
+                    <div class="timeline-date">2024</div>
+                    <h3>Signal Processing Tools</h3>
+                    <p><em>Python Development</em></p>
+                    <p>Python tools for digital signal processing including DFT, FFT implementations and wireless communication simulations. Focus on real-time processing and optimization techniques.</p>
+                    <div class="project-links">
+                      <a href="https://github.com/leolincc" class="btn btn-outline" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                  </div>
                 </div>
-              </article>
-              <article class="project-item">
-                <h3>Embedded Systems Projects</h3>
-                <p>Firmware development projects focusing on embedded systems, IoT devices, and real-time processing.</p>
-                <div class="project-links">
-                  <a href="https://github.com/leolincc" class="btn btn-outline" target="_blank" rel="noopener noreferrer">GitHub</a>
+                
+                <div class="timeline-item">
+                  <div class="timeline-icon">⚡</div>
+                  <div class="timeline-content">
+                    <div class="timeline-date">2023-2024</div>
+                    <h3>Embedded Systems Projects</h3>
+                    <p><em>Firmware Development</em></p>
+                    <p>Firmware development projects focusing on embedded systems, IoT devices, and real-time processing. Experience with ARM Cortex-M microcontrollers and RTOS implementations.</p>
+                    <div class="project-links">
+                      <a href="https://github.com/leolincc" class="btn btn-outline" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                  </div>
                 </div>
-              </article>
-            </div>
-          </section>
-            
-          <section id="contact" aria-labelledby="contact-title">
-            <h1 id="contact-title" class="section-title">Contact</h1>
-            <div class="contact-container">
-              <p>Feel free to reach out if you'd like to discuss research, collaborate on projects, or just have a chat about machine learning and firmware engineering!</p>
-              <div class="contact-links">
-                <a href="mailto:leo2000lin@gmail.com" class="contact-link" aria-label="Send email to leo2000lin@gmail.com">
-                  <span class="contact-icon" aria-hidden="true">📧</span>
-                  leo2000lin@gmail.com
-                </a>
-                <a href="https://linkedin.com/in/chia-chun-lin-80501621b" class="contact-link" target="_blank" rel="noopener noreferrer" aria-label="Visit LinkedIn profile">
-                  <span class="contact-icon" aria-hidden="true">💼</span>
-                  LinkedIn
-                </a>
-                <a href="https://github.com/leolincc" class="contact-link" target="_blank" rel="noopener noreferrer" aria-label="Visit GitHub profile">
-                  <span class="contact-icon" aria-hidden="true">💻</span>
-                  GitHub
-                </a>
               </div>
             </div>
           </section>
+            
         </main>
       </div>
-    </div>
+        </div>
     <footer role="contentinfo">
       <nav aria-label="Footer navigation">
         <div class="nav-links-container">
@@ -283,7 +302,6 @@
             <li><a href="#education">Education</a></li>
             <li><a href="#research">Research</a></li>
             <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
           </ul>
         </div>
       </nav>
