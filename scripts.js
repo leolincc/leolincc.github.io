@@ -1,61 +1,94 @@
 function toggleMenu() {
     const menu = document.querySelector(".menu-links");
     const icon = document.querySelector(".hamburger-icon");
-    if (menu && icon) {
+    const button = document.querySelector(".hamburger-icon");
+    
+    if (menu && icon && button) {
+        const isOpen = menu.classList.contains("open");
         menu.classList.toggle("open");
         icon.classList.toggle("open");
+        
+        // Update ARIA attributes for accessibility
+        button.setAttribute("aria-expanded", !isOpen);
+        
+        // Close menu when clicking outside
+        if (!isOpen) {
+            document.addEventListener("click", closeMenuOnOutsideClick);
+        } else {
+            document.removeEventListener("click", closeMenuOnOutsideClick);
+        }
+    }
+}
+
+function closeMenuOnOutsideClick(event) {
+    const menu = document.querySelector(".menu-links");
+    const icon = document.querySelector(".hamburger-icon");
+    const button = document.querySelector(".hamburger-icon");
+    
+    if (menu && !menu.contains(event.target) && !icon.contains(event.target)) {
+        menu.classList.remove("open");
+        icon.classList.remove("open");
+        button.setAttribute("aria-expanded", "false");
+        document.removeEventListener("click", closeMenuOnOutsideClick);
     }
 }
 
 // Theme Management
-function initTheme() {
-  const savedTheme = localStorage.getItem('theme');
-  const currentHour = new Date().getHours();
-  const isNightTime = currentHour < 6 || currentHour > 18;
-  
-  let theme;
-  
-  if (savedTheme) {
-    // User has manually set a preference
-    theme = savedTheme;
-  } else {
-    // Auto-detect based on time
-    theme = isNightTime ? 'night' : 'day';
+const ThemeManager = {
+  init() {
+    const savedTheme = localStorage.getItem('theme');
+    const currentHour = new Date().getHours();
+    const isNightTime = currentHour < 6 || currentHour > 18;
+    
+    let theme;
+    
+    if (savedTheme) {
+      // User has manually set a preference
+      theme = savedTheme;
+    } else {
+      // Auto-detect based on time
+      theme = isNightTime ? 'night' : 'day';
+    }
+    
+    this.setTheme(theme);
+  },
+
+  setTheme(theme) {
+    try {
+      document.documentElement.setAttribute('data-theme', theme);
+      
+      // Update all theme icons
+      const themeIcons = document.querySelectorAll('#theme-icon, #content-theme-icon');
+      themeIcons.forEach(icon => {
+        if (icon) {
+          icon.textContent = theme === 'night' ? '☀️' : '🌙';
+        }
+      });
+
+      localStorage.setItem('theme', theme);
+    } catch (error) {
+      console.error('Error setting theme:', error);
+    }
+  },
+
+  toggle() {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const newTheme = currentTheme === 'night' ? 'day' : 'night';
+    this.setTheme(newTheme);
   }
-  
-  setTheme(theme);
+};
+
+// Global functions for backward compatibility
+function initTheme() {
+  ThemeManager.init();
 }
 
 function setTheme(theme) {
-  console.log('Setting theme to:', theme);
-  document.documentElement.setAttribute('data-theme', theme);
-  const themeIcon = document.getElementById('theme-icon');
-  const profileThemeIcon = document.getElementById('profile-theme-icon');
-
-  if (themeIcon) {
-    if (theme === 'night') {
-      themeIcon.textContent = '☀️';
-    } else {
-      themeIcon.textContent = '🌙';
-    }
-  }
-
-  if (profileThemeIcon) {
-    if (theme === 'night') {
-      profileThemeIcon.textContent = '☀️';
-    } else {
-      profileThemeIcon.textContent = '🌙';
-    }
-  }
-
-  localStorage.setItem('theme', theme);
+  ThemeManager.setTheme(theme);
 }
 
 function toggleTheme() {
-  const currentTheme = document.documentElement.getAttribute('data-theme');
-  const newTheme = currentTheme === 'night' ? 'day' : 'night';
-  console.log('Toggling theme from', currentTheme, 'to', newTheme);
-  setTheme(newTheme);
+  ThemeManager.toggle();
 }
   
 // Auto theme switching based on time
@@ -68,55 +101,62 @@ function checkTimeAndUpdateTheme() {
   const currentTheme = document.documentElement.getAttribute('data-theme');
   
   if (isNightTime && currentTheme !== 'night') {
-    setTheme('night');
+    ThemeManager.setTheme('night');
   } else if (!isNightTime && currentTheme !== 'day') {
-    setTheme('day');
+    ThemeManager.setTheme('day');
   }
 }
+
+// Scroll effect for dynamic name in navigation
+function handleScrollEffect() {
+  const profileSection = document.getElementById('profile');
+  const navLogo = document.getElementById('nav-logo');
+  const dynamicName = document.getElementById('dynamic-name');
   
-  // Initialize theme when page loads
-  document.addEventListener('DOMContentLoaded', function() {
-    initTheme();
+  if (!profileSection || !navLogo || !dynamicName) return;
+  
+  const profileRect = profileSection.getBoundingClientRect();
+  const profileBottom = profileRect.bottom;
+  const navHeight = 70; // Height of the navigation bar
+  
+  // When the profile section starts to go behind the nav bar
+  if (profileBottom <= navHeight) {
+    // Show dynamic name and hide original logo
+    dynamicName.textContent = 'Chia-Chun Lin';
+    dynamicName.classList.add('show');
+    navLogo.classList.add('hidden');
+  } else {
+    // Hide dynamic name and show original logo
+    dynamicName.classList.remove('show');
+    navLogo.classList.remove('hidden');
+  }
+}
+
+// Initialize everything when page loads
+document.addEventListener('DOMContentLoaded', function() {
+  try {
+    // Initialize theme
+    ThemeManager.init();
     
     // Check time every hour and update theme if needed
     setInterval(checkTimeAndUpdateTheme, 60 * 60 * 1000); // Check every hour
-  });
-  
-// Listen for system theme changes
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
-  const savedTheme = localStorage.getItem('theme');
-  if (!savedTheme) { // Only auto-switch if user hasn't manually set a preference
-    setTheme(e.matches ? 'night' : 'day');
+    
+    // Add scroll event listener for dynamic navigation
+    window.addEventListener('scroll', handleScrollEffect);
+    
+    // Initial check for scroll effect
+    handleScrollEffect();
+    
+    // Listen for system theme changes
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    mediaQuery.addEventListener('change', function(e) {
+      const savedTheme = localStorage.getItem('theme');
+      if (!savedTheme) { // Only auto-switch if user hasn't manually set a preference
+        ThemeManager.setTheme(e.matches ? 'night' : 'day');
+      }
+    });
+    
+  } catch (error) {
+    console.error('Error initializing page:', error);
   }
 });
-
-  // Scroll effect for dynamic name in navigation
-  function handleScrollEffect() {
-    const profileSection = document.getElementById('profile');
-    const navLogo = document.getElementById('nav-logo');
-    const dynamicName = document.getElementById('dynamic-name');
-    
-    if (!profileSection || !navLogo || !dynamicName) return;
-    
-    const profileRect = profileSection.getBoundingClientRect();
-    const profileBottom = profileRect.bottom;
-    const navHeight = 70; // Height of the navigation bar
-    
-    // When the profile section starts to go behind the nav bar
-    if (profileBottom <= navHeight) {
-      // Show dynamic name and hide original logo
-      dynamicName.textContent = 'Chia-Chun Lin';
-      dynamicName.classList.add('show');
-      navLogo.classList.add('hidden');
-    } else {
-      // Hide dynamic name and show original logo
-      dynamicName.classList.remove('show');
-      navLogo.classList.remove('hidden');
-    }
-  }
-  
-  // Add scroll event listener
-  window.addEventListener('scroll', handleScrollEffect);
-  
-  // Initial check
-  handleScrollEffect();
