@@ -18,6 +18,17 @@
     }
     #hamburger-nav {
       display: flex;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: var(--bg-primary);
+      box-shadow: 0 2px 10px var(--shadow);
+      transition: all 0.3s ease;
+    }
+    body {
+      padding-top: 70px;
     }
     #experience,
     .experience-details-container {

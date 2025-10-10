@@ -4,388 +4,258 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chia Chun, Lin (林家均)</title>
+    <title>Chia-Chun Lin (林家均)</title>
     <link rel="stylesheet" type="text/css" href="style.css" />
     <link rel="stylesheet" type="text/css" href="mediaqueries.css" />
   </head>
   <body>
     <nav id="desktop-nav">
-      <div class="logo">Chia Chun, Lin</div>
+      <div class="logo"></div>
       <div>
         <ul class="nav-links">
           <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#interests">Interests</a></li>
+          <li><a href="#research">Research</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </div>
     </nav>
     <nav id="hamburger-nav">
-      <div class="logo">Chia Chun, Lin</div>
+      <button class="theme-toggle" onclick="toggleTheme()" id="theme-toggle">
+        <span id="theme-icon">🌙</span>
+      </button>
+      <div class="logo" id="nav-logo">Chia-Chun Lin</div>
+      <div class="dynamic-name" id="dynamic-name"></div>
       <div class="hamburger-menu">
-        <div class="hamburger-icon" onclick="toggleMenu()">
+          <div class="hamburger-icon" onclick="toggleMenu()">
           <span></span>
           <span></span>
           <span></span>
         </div>
         <div class="menu-links">
           <li><a href="#about" onclick="toggleMenu()">About</a></li>
-          <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
+          <li><a href="#news" onclick="toggleMenu()">News</a></li>
+          <li><a href="#education" onclick="toggleMenu()">Education</a></li>
+          <li><a href="#research" onclick="toggleMenu()">Research</a></li>
           <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
           <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+          <li><a href="#interests" onclick="toggleMenu()">Interests</a></li>
         </div>
       </div>
     </nav>
-    <section id="profile">
-      <div class="section__pic-container">
-        <img src="./assets/profile-pic.png" alt="John Doe profile picture" />
-      </div>
-      <div class="section__text">
-        <p class="section__text__p1">Hello, I'm</p>
-        <h1 class="title">Chia Chun, Lin</h1>
-        <p class="section__text__p2">Developer</p>
-        <div class="btn-container">
-          <button
-            class="btn btn-color-2"
-            onclick="window.open('./assets/resume.pdf')"
-          >
-            Download CV
-          </button>
-          <button class="btn btn-color-1" onclick="location.href='./#contact'">
-            Contact Info
-          </button>
-        </div>
-        <div id="socials-container">
-          <img
-            src="./assets/linkedin.png"
-            alt="My LinkedIn profile"
-            class="icon"
-            onclick="location.href='https://linkedin.com/in/chia-chun-lin-80501621b'"
-          />
-          <img
-            src="./assets/github.png"
-            alt="My Github profile"
-            class="icon"
-            onclick="location.href='https://github.com/leolincc'"
-          />
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#experience'"
-      />
-    </section>
-    <section id="about">
-      <p class="section__text__p1">Get To Know More</p>
-      <h1 class="title">About Me</h1>
-      <div class="section-container">
-        <div class="section__pic-container">
-          <img
-            src="./assets/about-pic.png"
-            alt="Profile picture"
-            class="about-pic"
-          />
-        </div>
-        <div class="about-details-container">
-          <div class="about-containers">
-            <div class="details-container">
-              <img
-                src="./assets/experience.png"
-                alt="Experience icon"
-                class="icon"
-              />
-              <h3>Experience</h3>
-              <p>2+ years <br />Frontend Development</p>
-            </div>
-            <div class="details-container">
-              <img
-                src="./assets/education.png"
-                alt="Education icon"
-                class="icon"
-              />
-              <h3>Education</h3>
-              <p>M.Sc. Masters Degree, 2024</p>
-              <i><sup>National Yang Ming Chiao Tung University, Taiwan</sup></i>
-              <p>B.Sc. Bachelors Degree, 2018</p>
-              <i><sup>National Taipei University, Taiwan</sup></i>
-            </div>
+    <!-- Main Content Layout -->
+    <div class="main-layout">
+      <!-- Left Sidebar -->
+      <div class="sidebar">
+        <button class="theme-toggle" onclick="toggleTheme()" id="theme-toggle">
+          <span id="theme-icon">🌙</span>
+        </button>
+        <div class="profile-info">
+          <div class="profile-image">
+            <img src="./assets/profile-pic.png" alt="Chia-Chun Lin profile picture" />
           </div>
-          <div class="text-container">
-            <p>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic quis
-              reprehenderit et laborum, rem, dolore eum quod voluptate
-              exercitationem nobis, nihil esse debitis maxime facere minus sint
-              delectus velit in eos quo officiis explicabo deleniti dignissimos.
-              Eligendi illum libero dolorum cum laboriosam corrupti quidem,
-              reiciendis ea magnam? Nulla, impedit fuga!
-            </p>
+          <h1 class="name">Chia-Chun Lin</h1>
+          <h2 class="chinese-name">林家均</h2>
+          <p class="location">Taiwan 🇹🇼</p>
+          <p class="email">leolincc26@gmail.com</p>
+        </div>
+        
+        <div class="quick-links">
+          <a href="./assets/resume.pdf" class="btn btn-outline" title="Download CV">
+            <img src="./assets/email.png" alt="CV" class="icon-btn" />
+          </a>
+          <a href="https://linkedin.com/in/chia-chun-lin-80501621b" class="btn btn-outline" title="LinkedIn">
+            <img src="./assets/linkedin.png" alt="LinkedIn" class="icon-btn" />
+          </a>
+          <a href="https://github.com/leolincc" class="btn btn-outline" title="GitHub">
+            <img src="./assets/github.png" alt="GitHub" class="icon-btn" />
+          </a>
+        </div>
+        
+        <div class="interests-section">
+          <h3>Research Interests</h3>
+          <div class="interests-list">
+            <div class="interest-item">Reinforcement Learning</div>
+            <div class="interest-item">Multi-arm Bandit</div>
+            <div class="interest-item">Change Detection</div>
+            <div class="interest-item">Wireless Communication</div>
+            <div class="interest-item">Signal Processing</div>
+            <div class="interest-item">Firmware Engineering</div>
+            <div class="interest-item">Embedded Systems</div>
+            <div class="interest-item">Optimization Theory</div>
+            <div class="interest-item">Machine Learning</div>
           </div>
         </div>
       </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#experience'"
-      />
-    </section>
-    <section id="experience">
-      <p class="section__text__p1">Explore My</p>
-      <h1 class="title">Experience</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container">
-            <h2 class="experience-sub-title">Research Field</h2>
-            <div class="article-container">
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Reinforcement Learning</h3>
-                  <p>ex: Q-learning</p>
+      
+      <!-- Right Content Area -->
+      <div class="content-area">
+        <!-- Main Content -->
+        <main class="main-content">
+            <section id="about">
+              <h1 class="section-title">About Me</h1>
+              <div class="about-content">
+                <p>
+                  I'm a firmware and machine learning enthusiast with a master's degree in Communication Engineering from <em>National Yang Ming Chiao Tung University (NYCU)</em>, Taiwan. 
+                </p>
+                <p>
+                  My research focused on <strong>reinforcement learning</strong> and <strong>change detection</strong>, where I developed a novel piecewise stationary restless bandit model and a low-complexity adaptive algorithm for resource allocation in non-stationary communication systems. This experience deepened my understanding of optimization, probability theory, and algorithmic design.
+                </p>
+                <p>
+                  I will soon begin my career as an <strong>Enterprise SSD Front-End Firmware Engineer</strong> at <em>Silicon Motion</em>, where I aim to bridge theoretical modeling with practical system implementation. I'm particularly interested in embedded systems, NVMe protocol design, and performance optimization at the firmware level.
+                </p>
+                <p>
+                  Beyond work, I enjoy exploring side projects in machine learning, signal processing, and system programming. I'm passionate about learning from talented people, writing efficient code, and continuously improving my technical depth.
+                </p>
+                <blockquote>
+                  If you share similar interests or are working on related projects, feel free to connect with me!
+                </blockquote>
+              </div>
+            </section>
+            
+            <section id="news">
+              <h1 class="section-title">🗞️ News</h1>
+              <div class="news-container">
+                <div class="news-item">
+                  <span class="news-date">Dec 2024</span>
+                  <span class="news-content">🎓 Graduated with M.Sc. in Communication Engineering from National Yang Ming Chiao Tung University</span>
                 </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Multi-arm Bandit</h3>
-                  <p>Algo. like UCB, Thompson sampling</p>
+                <div class="news-item">
+                  <span class="news-date">Nov 2024</span>
+                  <span class="news-content">🚀 Starting position as Enterprise SSD Front-End Firmware Engineer at Silicon Motion</span>
                 </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Adversarial Bandit</h3>
-                  <p>Algo. like exp3</p>
+                <div class="news-item">
+                  <span class="news-date">Sep 2024</span>
+                  <span class="news-content">📚 Completed research on piecewise stationary restless bandit algorithms</span>
                 </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Restless Bandit</h3>
-                  <p>Algo. like restless-UCB</p>
+                <div class="news-item">
+                  <span class="news-date">Jun 2024</span>
+                  <span class="news-content">🎯 Developed novel adaptive algorithm for resource allocation in non-stationary communication systems</span>
                 </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Wireless Communication System</h3>
-                  <p>ex: OFDM, MIMO</p>
+              </div>
+            </section>
+            
+            <section id="education">
+              <h1 class="section-title">Education</h1>
+              <div class="education-container">
+                <div class="education-item">
+                  <div class="education-date">Sep 2022 - Dec 2024</div>
+                  <div class="education-details">
+                    <h3>M.Sc. in Communication Engineering</h3>
+                    <p><em>National Yang Ming Chiao Tung University (NYCU)</em>, Taiwan</p>
+                    <p>Research focus: Reinforcement Learning, Multi-arm Bandit, Change Detection</p>
+                  </div>
                 </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Siganl Processing</h3>
-                  <p>ex: DFT, FT...</p>
+                <div class="education-item">
+                  <div class="education-date">Sep 2018 - Jun 2022</div>
+                  <div class="education-details">
+                    <h3>B.Sc. in Computer Science</h3>
+                    <p><em>National Taipei University</em>, Taiwan</p>
+                    <p>Focus: Software Engineering, Data Structures, Algorithms</p>
+                  </div>
                 </div>
-              </article>
-            </div>
+              </div>
+            </section>
+            
+            <section id="research">
+              <h1 class="section-title">Selected Research</h1>
+              <div class="research-container">
+                <div class="research-item">
+                  <div class="research-header">
+                    <h3>Piecewise Stationary Restless Bandit for Resource Allocation</h3>
+                    <div class="research-meta">
+                      <span class="research-date">Dec 2024</span>
+                      <span class="research-status">Master's Thesis</span>
+                    </div>
+                  </div>
+                  <div class="research-authors">
+                    <strong>Chia-Chun Lin</strong>, Advisor: Prof. [Advisor Name]
+                  </div>
+                  <div class="research-abstract">
+                    <p>
+                      Developed a novel piecewise stationary restless bandit model and a low-complexity adaptive algorithm for resource allocation in non-stationary communication systems. The algorithm addresses the challenge of change detection in dynamic environments while maintaining computational efficiency.
+                    </p>
+                  </div>
+                  <div class="research-tags">
+                    <span class="tag">#Reinforcement Learning</span>
+                    <span class="tag">#Multi-arm Bandit</span>
+                    <span class="tag">#Change Detection</span>
+                    <span class="tag">#Resource Allocation</span>
+                  </div>
+                </div>
+
+                <div class="research-item">
+                  <div class="research-header">
+                    <h3>Adaptive Algorithms for Non-stationary Communication Systems</h3>
+                    <div class="research-meta">
+                      <span class="research-date">Sep 2024</span>
+                      <span class="research-status">Research Project</span>
+                    </div>
+                  </div>
+                  <div class="research-abstract">
+                    <p>
+                      Investigated the application of restless bandit algorithms in wireless communication systems, focusing on OFDM and MIMO technologies. Developed theoretical frameworks for handling non-stationary environments in communication resource allocation.
+                    </p>
+                  </div>
+                  <div class="research-tags">
+                    <span class="tag">#Wireless Communication</span>
+                    <span class="tag">#Signal Processing</span>
+                    <span class="tag">#Optimization</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+            
+            <section id="projects">
+              <h1 class="section-title">Side Projects</h1>
+              <div class="projects-container">
+                <div class="project-item">
+                  <h3>Machine Learning Algorithms Implementation</h3>
+                  <p>Implementation of various bandit algorithms including UCB, Thompson Sampling, and EXP3 for educational purposes.</p>
+                  <div class="project-links">
+                    <a href="https://github.com/leolincc" class="btn btn-outline">GitHub</a>
+                  </div>
+                </div>
+                <div class="project-item">
+                  <h3>Signal Processing Tools</h3>
+                  <p>Python tools for digital signal processing including DFT, FFT implementations and wireless communication simulations.</p>
+                  <div class="project-links">
+                    <a href="https://github.com/leolincc" class="btn btn-outline">GitHub</a>
+                  </div>
+                </div>
+                <div class="project-item">
+                  <h3>Embedded Systems Projects</h3>
+                  <p>Firmware development projects focusing on embedded systems, IoT devices, and real-time processing.</p>
+                  <div class="project-links">
+                    <a href="https://github.com/leolincc" class="btn btn-outline">GitHub</a>
+                  </div>
+                </div>
+              </div>
+            </section>
+            
+            <section id="contact">
+              <h1 class="section-title">Contact</h1>
+              <div class="contact-container">
+                <p>Feel free to reach out if you'd like to discuss research, collaborate on projects, or just have a chat about machine learning and firmware engineering!</p>
+                <div class="contact-links">
+                  <a href="mailto:leo2000lin@gmail.com" class="contact-link">
+                    <span class="contact-icon">📧</span>
+                    leo2000lin@gmail.com
+                  </a>
+                  <a href="https://linkedin.com/in/chia-chun-lin-80501621b" class="contact-link">
+                    <span class="contact-icon">💼</span>
+                    LinkedIn
+                  </a>
+                  <a href="https://github.com/leolincc" class="contact-link">
+                    <span class="contact-icon">💻</span>
+                    GitHub
+                  </a>
+                </div>
+              </div>
+            </section>
           </div>
-          <div class="details-container">
-            <h2 class="experience-sub-title">Course Taken</h2>
-            <div class="article-container">
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Digital Signal Processes</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3> Stochastic Processes</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Wireless Communication and Signal Processing</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Optimization Theory and Application</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Optimization Theory and Application</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Computer Architecture</h3>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#projects'"
-      />
-    </section>
-    <section id="projects">
-      <p class="section__text__p1">Browse My Recent</p>
-      <h1 class="title">Projects</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-1.png"
-                alt="Project 1"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Project One</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-2.png"
-                alt="Project 2"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Project Two</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-3.png"
-                alt="Project 3"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Project Three</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#contact'"
-      />
-    </section>
-    <section id="contact">
-      <p class="section__text__p1">Get in Touch</p>
-      <h1 class="title">Contact Me</h1>
-      <div class="contact-info-upper-container">
-        <div class="contact-info-container">
-          <img
-            src="./assets/email.png"
-            alt="Email icon"
-            class="icon contact-icon email-icon"
-          />
-          <p><a href="leo2000lin@gmail.com">leo2000lin@gmail.com</a></p>
-        </div>
-        <div class="contact-info-container">
-          <img
-            src="./assets/linkedin.png"
-            alt="LinkedIn icon"
-            class="icon contact-icon"
-          />
-          <p><a href="https://linkedin.com/in/chia-chun-lin-80501621b">LinkedIn</a></p>
         </div>
       </div>
     </section>
@@ -394,14 +264,21 @@
         <div class="nav-links-container">
           <ul class="nav-links">
             <li><a href="#about">About</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
+            <li><a href="#news">News</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#interests">Interests</a></li>
+            <li><a href="#research">Research</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </div>
       </nav>
-      <p>Copyright &#169; 2023 Chia Chun, Lin. All Rights Reserved.</p>
+      <p>Copyright &#169; 2024 Chia-Chun Lin. All Rights Reserved.</p>
     </footer>
-    <script src="script.js"></script>
+    <script src="scripts.js"></script>
+
+  </div>
+</div>
+</div>
+</section>
   </body>
 </html>
