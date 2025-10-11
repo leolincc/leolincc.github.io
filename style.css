@@ -67,7 +67,7 @@ body {
 /* Right Content Area - 固定偏移 */
 .content-area {
   margin-left: 30%;
-  width: 60%;
+  width: 70%;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -92,7 +92,7 @@ body {
 /* Main Content - 固定偏移 */
 .main-content {
   margin-top: 75px;
-  padding: 2rem 0;
+  padding: 1rem 0;
   flex: 1;
   width: 100%;
   max-width: none;
@@ -442,26 +442,24 @@ body {
 
 /* Section Styles */
 section {
-  padding: 3rem 1rem;
+  padding: 0.8rem 0.5rem;
   margin: 0;
   box-sizing: border-box;
   min-height: fit-content;
   width: 100%;
   max-width: none;
   margin-top: 0;
-  margin-bottom: 3rem;
+  margin-bottom: 1rem;
   display: block;
 }
 
 .section-title {
-  font-size: 2.5rem;
-  font-weight: 700;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: #ff6b35;
   text-align: left;
-  margin-bottom: 2.5rem;
+  margin-bottom: 0.8rem;
   margin-top: 0;
-  color: var(--text-primary);
-  border-bottom: 3px solid var(--accent-color);
-  padding-bottom: 0.5rem;
   display: inline-block;
 }
 
@@ -472,16 +470,16 @@ section {
 }
 
 .about-content p {
-  margin-bottom: 2rem;
-  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
   color: var(--text-primary);
-  line-height: 1.8;
+  line-height: 1.5;
 }
 
 .about-content blockquote {
-  border-left: 4px solid var(--accent-color);
-  padding: 1.5rem;
-  margin: 2rem 0;
+  border-left: 3px solid var(--accent-color);
+  padding: 0.8rem;
+  margin: 1rem 0;
   font-style: italic;
   background: var(--bg-secondary);
   border-radius: 8px;
@@ -504,18 +502,22 @@ section {
 }
 
 /* Skills Section */
+#skills {
+  scroll-margin-top: 100px;
+}
+
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
-  margin-top: 2rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
 }
 
 .skill-category h3 {
-  font-size: 1.3rem;
+  font-size: 1rem;
   color: var(--accent-color);
-  margin-bottom: 1rem;
-  font-weight: 600;
+  margin-bottom: 0.6rem;
+  font-weight: 500;
 }
 
 .skill-tags {
@@ -527,16 +529,267 @@ section {
 .skill-tag {
   background: var(--bg-secondary);
   color: var(--text-primary);
-  padding: 0.4rem 0.8rem;
-  border-radius: 20px;
-  font-size: 0.9rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
   transition: all 0.3s ease;
+}
+
+.skill-tag::before {
+  content: "";
 }
 
 .skill-tag:hover {
   background: var(--accent-color);
   color: white;
   transform: translateY(-2px);
+}
+
+/* General tag styles for education, research, projects */
+.tag {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: inline-block;
+  margin: 0.2rem;
+}
+
+.tag:hover {
+  background: var(--accent-color);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.education-tags, .project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.5rem 0;
+}
+
+.research-tags {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.3rem;
+  margin: 0.5rem 0;
+  overflow-x: auto;
+  padding-bottom: 0.2rem;
+}
+
+.research-tags .tag {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: inline-block;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.research-tags .tag:hover {
+  background: var(--accent-color);
+  color: white;
+  transform: translateY(-1px);
+}
+
+/* Research specific styles */
+.research-overview {
+  margin-bottom: 2rem;
+}
+
+.research-focus {
+  margin-bottom: 2rem;
+}
+
+.research-focus h2 {
+  color: var(--accent-color);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--accent-color);
+  padding-bottom: 0.5rem;
+}
+
+.focus-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.focus-tags .tag {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: inline-block;
+  margin: 0.2rem;
+}
+
+.focus-tags .tag:hover {
+  background: var(--accent-color);
+  color: white;
+  transform: translateY(-1px);
+}
+
+/* Two-column layout for overview and focus */
+.research-overview-focus-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+  .research-overview-focus-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.research-overview h2 {
+  color: var(--accent-color);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--accent-color);
+  padding-bottom: 0.5rem;
+}
+
+.research-overview p {
+  color: var(--text-primary);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.research-overview p:last-child {
+  margin-bottom: 0;
+}
+
+.research-focus {
+  margin-bottom: 2rem;
+}
+
+.research-focus h2 {
+  color: var(--accent-color);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--accent-color);
+  padding-bottom: 0.5rem;
+}
+
+.focus-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.focus-tags .tag {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: inline-block;
+  margin: 0.2rem;
+}
+
+.focus-tags .tag:hover {
+  background: var(--accent-color);
+  color: white;
+  transform: translateY(-1px);
+}
+
+/* Two-column layout for overview and focus */
+.research-overview-focus-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+  .research-overview-focus-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.research-advisor, .research-abstract, .research-publication, .research-poster {
+  margin: 0.3rem 0;
+  line-height: 1.5;
+}
+
+.research-advisor strong, .research-abstract strong, .research-publication strong, .research-poster strong {
+  color: var(--accent-color);
+  font-weight: 800;
+  text-shadow: 0 0 1px currentColor;
+}
+
+.research-publication a, .research-poster a {
+  color: var(--text-primary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-color);
+  transition: all 0.3s ease;
+}
+
+.research-publication a:hover, .research-poster a:hover {
+  color: var(--accent-color);
+  border-bottom-color: var(--accent-color);
+}
+
+/* Education section hashtag styles */
+.education-tags .tag {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: inline-block;
+  margin: 0.2rem;
+}
+
+.education-tags .tag:hover {
+  background: var(--accent-color);
+  color: white;
+  transform: translateY(-1px);
+}
+
+/* Project section hashtag styles */
+.project-tags .tag {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: inline-block;
+  margin: 0.2rem;
+}
+
+.project-tags .tag:hover {
+  background: var(--accent-color);
+  color: white;
+  transform: translateY(-1px);
 }
 
 /* News Actions */
@@ -552,24 +805,19 @@ section {
 }
 
 .project-category {
-  margin-bottom: 3rem;
+  margin-bottom: 1.5rem;
 }
 
 .category-title {
-  font-size: 1.8rem;
+  font-size: 1.2rem;
   color: var(--accent-color);
-  margin-bottom: 1.5rem;
-  font-weight: 600;
-  border-bottom: 2px solid var(--accent-color);
-  padding-bottom: 0.5rem;
+  margin-bottom: 0.8rem;
+  font-weight: 500;
+  border-bottom: 1px solid var(--accent-color);
+  padding-bottom: 0.2rem;
 }
 
-.project-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 1rem 0;
-}
+/* Project tags now use the general .tag style above */
 
 /* Research Items */
 .research-content {
@@ -635,6 +883,10 @@ section {
   margin: 0;
 }
 
+#news {
+  scroll-margin-top: 100px;
+}
+
 .news-bulletin {
   display: flex;
   flex-direction: column;
@@ -643,10 +895,13 @@ section {
 
 .news-item {
   background: var(--bg-secondary);
-  padding: 1.5rem;
+  padding: 1rem;
   margin-bottom: 0;
   border-radius: 0;
   border-left: 4px solid var(--accent-color);
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
   transition: all 0.3s ease;
 }
 
@@ -668,19 +923,25 @@ section {
 }
 
 .news-date {
-  font-weight: 600;
+  font-weight: 500;
   color: var(--accent-color);
-  margin-bottom: 0.5rem;
   font-size: 0.9rem;
+  min-width: 80px;
+  flex-shrink: 0;
 }
 
 .news-text {
   color: var(--text-primary);
   line-height: 1.6;
   margin: 0;
+  flex: 1;
 }
 
 /* Education Content - True Timeline */
+#education {
+  scroll-margin-top: 100px;
+}
+
 .education-timeline {
   max-width: none;
   margin: 0;
@@ -700,7 +961,7 @@ section {
 
 .timeline-item {
   position: relative;
-  margin-bottom: 2rem;
+  margin-bottom: 0.8rem;
   padding-left: 2rem;
 }
 
@@ -731,7 +992,7 @@ section {
 
 .timeline-content {
   background: var(--bg-secondary);
-  padding: 1.5rem;
+  padding: 1rem;
   border-radius: 8px;
   box-shadow: 0 2px 8px var(--shadow);
   transition: all 0.3s ease;
@@ -745,21 +1006,22 @@ section {
 .timeline-date {
   font-weight: 600;
   color: var(--accent-color);
-  margin-bottom: 0.5rem;
-  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+  font-size: 0.85rem;
 }
 
 .timeline-content h3 {
   font-weight: 600;
   color: var(--text-primary);
-  margin-bottom: 0.5rem;
-  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+  font-size: 1rem;
 }
 
 .timeline-content p {
   color: var(--text-primary);
-  line-height: 1.6;
-  margin: 0.3rem 0;
+  line-height: 1.4;
+  margin: 0.2rem 0;
+  font-size: 0.9rem;
 }
 
 .timeline-content em {
@@ -770,14 +1032,14 @@ section {
 
 /* About Page Specific */
 .about-intro, .about-career, .about-interests, .about-personal, .about-contact {
-  margin-bottom: 3rem;
+  margin-bottom: 1.5rem;
 }
 
 .about-content h2 {
-  font-size: 1.8rem;
+  font-size: 1.2rem;
   color: var(--accent-color);
-  margin-bottom: 1.5rem;
-  font-weight: 600;
+  margin-bottom: 0.8rem;
+  font-weight: 500;
 }
 
 .interests-grid {
@@ -788,10 +1050,10 @@ section {
 }
 
 .interest-category h3 {
-  font-size: 1.2rem;
+  font-size: 0.9rem;
   color: var(--text-primary);
-  margin-bottom: 1rem;
-  font-weight: 600;
+  margin-bottom: 0.6rem;
+  font-weight: 500;
 }
 
 .interest-category ul {
@@ -850,7 +1112,7 @@ section {
     height: 80px;
   }
   
-  body {
+body {
     padding-top: 100px;
   }
   
@@ -885,7 +1147,7 @@ section {
   }
   
   .content-topbar {
-    position: fixed;
+  position: fixed;
     top: 0;
     left: 30%;
     right: 10%;
@@ -904,7 +1166,7 @@ section {
   }
   
   .content-topbar .topbar-links {
-    display: flex;
+  display: flex;
   }
 }
 
@@ -950,5 +1212,18 @@ section {
   
   .action-buttons .profile-btn i {
     font-size: 0.9rem;
+  }
+  
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+}
+
+/* Medium screens */
+@media (max-width: 768px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
   }
 }

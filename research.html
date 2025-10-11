@@ -133,30 +133,139 @@
            <!-- Research Section -->
            <section id="research" aria-labelledby="research-title">
              <h1 id="research-title" class="section-title">Research</h1>
+             
+             <!-- Research Overview and Focus Container -->
+             <div class="research-overview-focus-container">
+               <!-- Research Overview -->
+               <div class="research-overview">
+                 <h2>Overview</h2>
+                 <p>My research at National Yang Ming Chiao Tung University (NYCU) focuses on Reinforcement Learning and Restless Multi-Armed Bandits (RMABs), particularly in dynamic and non-stationary environments.</p>
+                 <p>Under the supervision of Prof. Stefano Rini (Institute of Communications Engineering) and Prof. Yu-Chih Huang (Department of Electrical and Computer Engineering), I proposed the Piecewise Stationary Restless Multi-Armed Bandit (PSRMAB) framework — an extension of RMABs that captures environment changes by segmenting time into stationary periods.</p>
+                 <p>The study introduces a low-complexity adaptive algorithm that combines change detection with a restless bandit framework, enabling efficient adaptation without direct state observation.</p>
+                 <p>This work has evolved through multiple stages — a poster presentation, a master's thesis, and a forthcoming conference paper — representing the same line of research refined over time.</p>
+               </div>
+               
+               <!-- Research Focus -->
+               <div class="research-focus">
+                 <h2>Research Focus</h2>
+                 <div class="focus-tags">
+                   <span class="tag">Reinforcement Learning</span>
+                   <span class="tag">Multi-armed Bandit</span>
+                   <span class="tag">Markov Decision Processes</span>
+                   <span class="tag">Restless Bandits</span>
+                   <span class="tag">Change Detection</span>
+                   <span class="tag">Mathematical Statistics</span>
+                   <span class="tag">Resource Allocation</span>
+                 </div>
+               </div>
+             </div>
+             
              <div class="research-content">
-               <!-- RESEARCH ITEM TEMPLATE - 複製這個結構來添加新的 research item -->
-               <div class="research-item">
-                 <h3>Piecewise Stationary Restless Bandit for Resource Allocation</h3>
-                 <p><em>Master's Thesis - Dec 2024</em></p>
-                 <p>Developed a novel piecewise stationary restless bandit model and a low-complexity adaptive algorithm for resource allocation in non-stationary communication systems. The algorithm addresses the challenge of change detection in dynamic environments while maintaining computational efficiency.</p>
+               <!-- ===== 研究內容維護指南 ===== -->
+               <!-- 
+               📝 如何新增研究項目：
+               1. 複製下面的範例結構
+               2. 填寫：題目、指導教授、摘要、發表標題/連結、海報標題/連結
+               3. 添加相關標籤
+               4. 如果要顯示在首頁，添加 data-featured="true"
+               
+               ✏️ 如何修改研究項目：
+               1. 直接編輯下面對應的研究項目
+               2. 修改任何欄位內容
+               3. 要顯示在首頁：添加 data-featured="true"
+               4. 不顯示在首頁：移除 data-featured="true"
+               
+               🎨 研究項目格式範例：
+               <div class="research-item" data-featured="true">
+                 <h3>你的研究題目</h3>
+                 <div class="research-advisor">
+                   <strong>指導教授：</strong>教授姓名
+                 </div>
+                 <div class="research-abstract">
+                   <strong>摘要：</strong>研究摘要內容...
+                 </div>
+                 <div class="research-publication">
+                   <strong>發表：</strong><a href="連結網址" target="_blank" rel="noopener noreferrer">發表標題</a>
+                 </div>
+                 <div class="research-poster">
+                   <strong>海報：</strong><a href="連結網址" target="_blank" rel="noopener noreferrer">海報標題</a>
+                 </div>
                  <div class="research-tags">
-                   <span class="tag">#Reinforcement Learning</span>
-                   <span class="tag">#Multi-arm Bandit</span>
-                   <span class="tag">#Change Detection</span>
-                   <span class="tag">#Resource Allocation</span>
+                   <span class="tag">標籤1</span>
+                   <span class="tag">標籤2</span>
+                   <span class="tag">標籤3</span>
                  </div>
-                 </div>
-              
-              <div class="research-item">
-                <h3>Adaptive Algorithms for Non-stationary Communication Systems</h3>
-                <p><em>Research Project - Sep 2024</em></p>
-                <p>Investigated the application of restless bandit algorithms in wireless communication systems, focusing on OFDM and MIMO technologies. Developed theoretical frameworks for handling non-stationary environments in communication resource allocation.</p>
+               </div>
+               -->
+               
+               <!-- 研究項目範例 - 複製這個結構來添加新的研究項目 -->
+               <div class="research-item" data-featured="true">
+                <h3>An Active Approach for Piecewise Stationary Restless Bandit Problem</h3>
+                
                 <div class="research-tags">
-                  <span class="tag">#Wireless Communication</span>
-                  <span class="tag">#Signal Processing</span>
-                  <span class="tag">#Optimization</span>
+                  <span class="tag">Restless Bandits</span>
+                  <span class="tag">Non-stationary Environment</span>
+                  <span class="tag">Change Detection</span>
+                  <span class="tag">Mathematical Statistics</span>
+                  <span class="tag">Resource Allocation</span>
                 </div>
+              
+                <div class="research-advisor">
+                  <strong>Advisor:</strong> Prof. Yu-Chih Huang &nbsp;&nbsp;&nbsp;&nbsp; <strong>Co-Advisors:</strong> Prof. Yu-Pin Hsu, Prof. Ping-Chun Hsieh
                 </div>
+              
+                <div class="research-abstract">
+                  <strong>Abstract:</strong>
+                  Proposed a novel <em>Piecewise Stationary Restless Multi-Armed Bandit (PSRMAB)</em> model and
+                  developed a low-complexity adaptive algorithm for resource allocation in non-stationary communication systems.
+                  The method addresses change detection under dynamic environments while maintaining computational efficiency
+                  and theoretical performance guarantees.
+                </div>
+              
+                <!-- <div class="research-publication">
+                  <strong>Publication:</strong>
+                  <a href="#" target="_blank" rel="noopener noreferrer">
+                    Master's Thesis - Dec 2024
+                  </a><br>
+                  <em>(Under Review)</em> AISTATS 2026 — <strong>Second Author</strong>
+                </div> -->
+              
+                <div class="research-poster">
+                  <strong>Poster:</strong>
+                  <a href="https://ics2024.conf.nycu.edu.tw" target="_blank" rel="noopener noreferrer">
+                    <strong>Chia-Chun Lin<span class="author-star">*</span></strong>,
+                    Kuan-Ta Li, Ping-Chun Hsieh, Yu-Pin Hsu, and Yu-Chih Huang,
+                    “Design and Analysis of Non-Stationary Restless Multi-Armed Bandits,” <em>ICS 2024</em>.
+                  </a>
+                </div>
+              
+              </div>
+              
+               
+               <!-- 新增研究項目範例 (取消註解並修改內容) -->
+               <!--
+               <div class="research-item" data-featured="true">
+                 <h3>你的研究題目</h3>
+                 <div class="research-advisor">
+                   <strong>指導教授：</strong>教授姓名
+                 </div>
+                 <div class="research-abstract">
+                   <strong>摘要：</strong>研究摘要內容...
+                 </div>
+                 <div class="research-publication">
+                   <strong>發表：</strong><a href="連結網址" target="_blank" rel="noopener noreferrer">發表標題</a>
+                 </div>
+                 <div class="research-poster">
+                   <strong>海報：</strong><a href="連結網址" target="_blank" rel="noopener noreferrer">海報標題</a>
+                 </div>
+                 <div class="research-tags">
+                   <span class="tag">標籤1</span>
+                   <span class="tag">標籤2</span>
+                   <span class="tag">標籤3</span>
+                 </div>
+               </div>
+               -->
+              
               <!-- END RESEARCH ITEM TEMPLATE -->
             </div>
            </section>
