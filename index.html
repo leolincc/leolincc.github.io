@@ -82,8 +82,13 @@
           
           <!-- Email Display -->
           <div class="email-section">
-            <i class="fas fa-envelope"></i>
-            <span>leolincc26@gmail.com</span>
+            <a href="mailto:leolincc26@gmail.com" class="email-link" aria-label="Send email to leolincc26@gmail.com">
+              <i class="fas fa-envelope"></i>
+            </a>
+            <span class="email-text">leolincc26@gmail.com</span>
+            <button class="copy-email-btn" onclick="copyEmail()" aria-label="Copy email address">
+              <i class="fas fa-copy"></i>
+            </button>
           </div>
         </div>
       </aside>
@@ -107,9 +112,9 @@
             </ul>
           </div>
           <button class="hamburger-icon" onclick="toggleMenu()" aria-label="Toggle navigation menu" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
           </button>
           <div class="menu-links" role="menu">
             <li role="none"><a href="#about" onclick="toggleMenu()" role="menuitem">About</a></li>
@@ -120,7 +125,7 @@
             <li role="none">
               <button class="theme-toggle" onclick="toggleMenu(); toggleTheme();" aria-label="Toggle dark mode">
                 <span aria-hidden="true">🌙</span>
-              </button>
+          </button>
             </li>
           </div>
         </nav>
@@ -128,7 +133,7 @@
          <main class="main-content">
            <!-- About Section -->
            <section id="about" aria-labelledby="about-title">
-             <h1 id="about-title" class="section-title">About Me</h1>
+             <h1 id="about-title" class="section-title">About</h1>
              <div class="about-content">
                <p>
                  I'm a firmware and machine learning enthusiast with a master's degree in Communication Engineering from <em>National Yang Ming Chiao Tung University (NYCU)</em>, Taiwan. 
@@ -169,144 +174,112 @@
                      <h3>B.Sc. in Communication Engineering</h3>
                      <p><em>National Taipei University</em>, Taiwan</p>
                      <p>Focus: Software Engineering, Data Structures, Algorithms</p>
-                   </div>
-                 </div>
-             </div>
-           </section>
+        </div>
+        </div>
+      </div>
+    </section>
             
            <section id="news" aria-labelledby="news-title">
              <h1 id="news-title" class="section-title">🗞️ News</h1>
              <div class="news-content">
                <div class="news-bulletin">
+                 <!-- NEWS ITEM TEMPLATE - 複製這個結構來添加新的 news item -->
                  <div class="news-item">
                    <div class="news-date">Oct 2022 - Dec 2024</div>
                    <div class="news-text">🔬 Graduate Research Assistant at National Yang Ming Chiao Tung University (NYCU) - Part-time, Taiwan · Hybrid</div>
-                 </div>
+        </div>
                  
                  <div class="news-item">
                    <div class="news-date">Mar 2022 - Jun 2022</div>
                    <div class="news-text">🔬 Undergraduate Research Assistant at National Taipei University - Part-time, Taiwan · Hybrid, Advisor: Yu-Pin Hsu</div>
-                 </div>
+            </div>
                  
                  <div class="news-item">
                    <div class="news-date">Jul 2021 - Feb 2022</div>
                    <div class="news-text">🔬 Research Study Assistant at Ministry of Science and Technology (Taiwan) - Part-time, Taiwan · Remote, Project: Adversarial bandit in communication interference and attack jamming</div>
-                 </div>
+            </div>
                  
                  <div class="news-item">
                    <div class="news-date">Nov 2024</div>
                    <div class="news-text">🚀 Starting position as Enterprise SSD Front-End Firmware Engineer at Silicon Motion</div>
-                 </div>
+          </div>
                  
                  <div class="news-item">
                    <div class="news-date">Dec 2024</div>
                    <div class="news-text">🎓 Successfully graduated with M.Sc. in Communication Engineering from National Yang Ming Chiao Tung University (NYCU), Taiwan</div>
-                 </div>
-               </div>
-             </div>
-           </section>
+          </div>
+                 <!-- END NEWS ITEM TEMPLATE -->
+        </div>
+      </div>
+    </section>
             
           <section id="research" aria-labelledby="research-title">
-            <h1 id="research-title" class="section-title">Selected Research</h1>
+            <h1 id="research-title" class="section-title">Research</h1>
             <div class="research-content">
-              <div class="research-timeline">
-                <div class="timeline-item">
-                  <div class="timeline-icon">🔬</div>
-                  <div class="timeline-content">
-                    <div class="timeline-date">Dec 2024</div>
-                    <h3>Piecewise Stationary Restless Bandit for Resource Allocation</h3>
-                    <p><em>Master's Thesis</em></p>
-                    <p>Developed a novel piecewise stationary restless bandit model and a low-complexity adaptive algorithm for resource allocation in non-stationary communication systems. The algorithm addresses the challenge of change detection in dynamic environments while maintaining computational efficiency.</p>
-                    <div class="research-tags">
-                      <span class="tag">#Reinforcement Learning</span>
-                      <span class="tag">#Multi-arm Bandit</span>
-                      <span class="tag">#Change Detection</span>
-                      <span class="tag">#Resource Allocation</span>
-                    </div>
-                  </div>
-                </div>
-                
-                <div class="timeline-item">
-                  <div class="timeline-icon">📡</div>
-                  <div class="timeline-content">
-                    <div class="timeline-date">Sep 2024</div>
-                    <h3>Adaptive Algorithms for Non-stationary Communication Systems</h3>
-                    <p><em>Research Project</em></p>
-                    <p>Investigated the application of restless bandit algorithms in wireless communication systems, focusing on OFDM and MIMO technologies. Developed theoretical frameworks for handling non-stationary environments in communication resource allocation.</p>
-                    <div class="research-tags">
-                      <span class="tag">#Wireless Communication</span>
-                      <span class="tag">#Signal Processing</span>
-                      <span class="tag">#Optimization</span>
-                    </div>
-                  </div>
+              <!-- RESEARCH ITEM TEMPLATE - 複製這個結構來添加新的 research item -->
+              <div class="research-item">
+                <h3>Piecewise Stationary Restless Bandit for Resource Allocation</h3>
+                <p><em>Master's Thesis - Dec 2024</em></p>
+                <p>Developed a novel piecewise stationary restless bandit model and a low-complexity adaptive algorithm for resource allocation in non-stationary communication systems. The algorithm addresses the challenge of change detection in dynamic environments while maintaining computational efficiency.</p>
+                <div class="research-tags">
+                  <span class="tag">#Reinforcement Learning</span>
+                  <span class="tag">#Multi-arm Bandit</span>
+                  <span class="tag">#Change Detection</span>
+                  <span class="tag">#Resource Allocation</span>
                 </div>
               </div>
+              
+              <div class="research-item">
+                <h3>Adaptive Algorithms for Non-stationary Communication Systems</h3>
+                <p><em>Research Project - Sep 2024</em></p>
+                <p>Investigated the application of restless bandit algorithms in wireless communication systems, focusing on OFDM and MIMO technologies. Developed theoretical frameworks for handling non-stationary environments in communication resource allocation.</p>
+                <div class="research-tags">
+                  <span class="tag">#Wireless Communication</span>
+                  <span class="tag">#Signal Processing</span>
+                  <span class="tag">#Optimization</span>
+                </div>
+              </div>
+              <!-- END RESEARCH ITEM TEMPLATE -->
             </div>
           </section>
             
           <section id="projects" aria-labelledby="projects-title">
-            <h1 id="projects-title" class="section-title">Side Projects</h1>
+            <h1 id="projects-title" class="section-title">Projects</h1>
             <div class="projects-content">
-              <div class="projects-timeline">
-                <div class="timeline-item">
-                  <div class="timeline-icon">🤖</div>
-                  <div class="timeline-content">
-                    <div class="timeline-date">2024</div>
-                    <h3>Machine Learning Algorithms Implementation</h3>
-                    <p><em>Educational Project</em></p>
-                    <p>Implementation of various bandit algorithms including UCB, Thompson Sampling, and EXP3 for educational purposes. Developed comprehensive testing frameworks and performance analysis tools.</p>
-                    <div class="project-links">
-                      <a href="https://github.com/leolincc" class="btn btn-outline" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    </div>
-                  </div>
-                </div>
-                
-                <div class="timeline-item">
-                  <div class="timeline-icon">📡</div>
-                  <div class="timeline-content">
-                    <div class="timeline-date">2024</div>
-                    <h3>Signal Processing Tools</h3>
-                    <p><em>Python Development</em></p>
-                    <p>Python tools for digital signal processing including DFT, FFT implementations and wireless communication simulations. Focus on real-time processing and optimization techniques.</p>
-                    <div class="project-links">
-                      <a href="https://github.com/leolincc" class="btn btn-outline" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    </div>
-                  </div>
-                </div>
-                
-                <div class="timeline-item">
-                  <div class="timeline-icon">⚡</div>
-                  <div class="timeline-content">
-                    <div class="timeline-date">2023-2024</div>
-                    <h3>Embedded Systems Projects</h3>
-                    <p><em>Firmware Development</em></p>
-                    <p>Firmware development projects focusing on embedded systems, IoT devices, and real-time processing. Experience with ARM Cortex-M microcontrollers and RTOS implementations.</p>
-                    <div class="project-links">
-                      <a href="https://github.com/leolincc" class="btn btn-outline" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    </div>
-                  </div>
+              <!-- PROJECT ITEM TEMPLATE - 複製這個結構來添加新的 project item -->
+              <div class="project-item">
+                <h3>Machine Learning Algorithms Implementation</h3>
+                <p><em>Educational Project - 2024</em></p>
+                <p>Implementation of various bandit algorithms including UCB, Thompson Sampling, and EXP3 for educational purposes. Developed comprehensive testing frameworks and performance analysis tools.</p>
+                <div class="project-links">
+                  <a href="https://github.com/leolincc" class="btn btn-outline" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
               </div>
+              
+              <div class="project-item">
+                <h3>Signal Processing Tools</h3>
+                <p><em>Python Development - 2024</em></p>
+                <p>Python tools for digital signal processing including DFT, FFT implementations and wireless communication simulations. Focus on real-time processing and optimization techniques.</p>
+                <div class="project-links">
+                  <a href="https://github.com/leolincc" class="btn btn-outline" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+              </div>
+              
+              <div class="project-item">
+                <h3>Embedded Systems Projects</h3>
+                <p><em>Firmware Development - 2023-2024</em></p>
+                <p>Firmware development projects focusing on embedded systems, IoT devices, and real-time processing. Experience with ARM Cortex-M microcontrollers and RTOS implementations.</p>
+                <div class="project-links">
+                  <a href="https://github.com/leolincc" class="btn btn-outline" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+              </div>
+              <!-- END PROJECT ITEM TEMPLATE -->
             </div>
           </section>
             
         </main>
       </div>
         </div>
-    <footer role="contentinfo">
-      <nav aria-label="Footer navigation">
-        <div class="nav-links-container">
-          <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#news">News</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#research">Research</a></li>
-            <li><a href="#projects">Projects</a></li>
-          </ul>
-        </div>
-      </nav>
-      <p>Copyright &#169; 2024 Chia-Chun Lin. All Rights Reserved.</p>
-    </footer>
     <!-- Scripts -->
     <script src="scripts.js" defer></script>
   </body>

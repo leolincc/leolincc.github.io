@@ -53,9 +53,6 @@ body {
 
 /* ===== TRANSITIONS ===== */
 
-a,
-/* Base button styles will be defined later */
-
 /* ===== NAVIGATION ===== */
 
 /* Base navigation styles */
@@ -108,49 +105,115 @@ a:hover {
 
 /* ===== LAYOUT SECTIONS ===== */
 
+/* Section styling */
 section {
   padding: 2rem 0;
   margin: 0;
   box-sizing: border-box;
   min-height: fit-content;
-}
-
-/* Full-width layout for all sections */
-#about,
-#education,
-#news,
-#research,
-#projects {
   width: 100%;
   max-width: none;
-  margin: 2rem 0;
+  margin-top: 0;
+  margin-bottom: 3rem;
 }
 
 /* Section specific styling */
-#about {
-  margin-top: 2rem;
-}
 
-#about .about-content {
-  max-width: 800px;
-  margin: 0;
-  padding: 0 1rem;
-}
 
-#education {
-  margin-top: 3rem;
-}
+/* Education section needs special padding for timeline */
 
 #education .education-timeline {
-  max-width: 800px;
-  margin: 0;
-  padding: 0 1rem;
+  padding: 0 5% 0 2rem; /* Special padding for timeline content - left padding for timeline line */
 }
 
-#news .news-content {
-  max-width: 800px;
+
+/* ===== CONTENT CONTAINERS ===== */
+/* Universal content container for all sections */
+.section-content {
+  max-width: none;
   margin: 0;
-  padding: 0 1rem;
+  padding: 0;
+}
+
+/* Specific content containers inherit from .section-content */
+.news-content,
+.research-content,
+.projects-content {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== CONTENT ITEM SYSTEM ===== */
+/* Universal item styles for all content sections */
+.content-item {
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+}
+
+.content-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.content-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Item header styles */
+.item-header {
+  margin-bottom: 1rem;
+}
+
+.item-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.item-date {
+  font-weight: 600;
+  color: var(--accent-color);
+  font-size: 0.9rem;
+}
+
+.item-meta {
+  color: var(--text-secondary);
+  font-style: italic;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+/* Item content styles */
+.item-content {
+  color: var(--text-primary);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.item-content:last-child {
+  margin-bottom: 0;
+}
+
+/* Item tags */
+.item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.tag {
+  background: var(--accent-color);
+  color: var(--bg-color);
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
 }
 
 /* News Bulletin Format */
@@ -166,8 +229,24 @@ section {
   gap: 1.5rem;
   padding: 1rem;
   background: var(--bg-secondary);
-  border-radius: 8px;
+  border-radius: 0;
   transition: all 0.3s ease;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.news-item:first-child {
+  border-radius: 8px 8px 0 0;
+}
+
+.news-item:last-child {
+  border-radius: 0 0 8px 8px;
+  border-bottom: none;
+}
+
+.news-item:only-child {
+  border-radius: 8px;
+  border-bottom: none;
 }
 
 .news-item:hover {
@@ -189,29 +268,8 @@ section {
   flex: 1;
 }
 
-#research .research-content {
-  max-width: 800px;
-  margin: 0;
-  padding: 0 1rem;
-}
 
-#projects .projects-content {
-  max-width: 800px;
-  margin: 0;
-  padding: 0 1rem;
-}
-
-#news {
-  margin-top: 3rem;
-}
-
-#research {
-  margin-top: 3rem;
-}
-
-#projects {
-  margin-top: 3rem;
-}
+/* Consolidated section spacing */
 
 /* Universal Timeline Styles */
 .education-timeline,
@@ -378,7 +436,6 @@ section {
   gap: 1rem;
 }
 
-/* Removed duplicate button styles */
 
 .btn-color-1,
 .btn-color-2 {
@@ -657,28 +714,34 @@ a, .logo {
 .main-layout {
   display: flex;
   min-height: 100vh;
+  max-width: 80%;
+  margin: 0 auto;
 }
 
 /* Left Sidebar (30%) */
 .sidebar {
   position: fixed;
   top: 0;
-  left: 0;
-  width: 30%;
+  left: 10%;
+  width: 20%;
   height: 100vh;
   background: var(--bg-primary);
-  padding: 2rem;
-  overflow-y: auto;
+  padding: 2rem 1rem;
+  overflow: hidden;
   z-index: 100;
-  border-right: 1px solid var(--border-color);
 }
 
 /* Remove theme toggle from sidebar - now in content topbar */
 
 .profile-info {
   text-align: center;
-  margin-top: 2rem;
-  margin-bottom: 2rem;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - 4rem);
 }
 
 .profile-image {
@@ -822,9 +885,40 @@ a, .logo {
   font-family: "Computer Modern Serif", "Times New Roman", serif;
 }
 
-.email-section i {
+.email-link {
   color: var(--accent-color);
-  font-size: 1rem;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.email-link:hover {
+  color: var(--accent-hover);
+}
+
+.email-text {
+  flex: 1;
+  font-size: 0.9rem;
+}
+
+.copy-email-btn {
+  background: transparent;
+  border: none;
+  color: var(--accent-color);
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  font-size: 0.8rem;
+}
+
+.copy-email-btn:hover {
+  background: var(--accent-color);
+  color: var(--bg-color);
+  transform: scale(1.1);
+}
+
+.copy-email-btn:active {
+  transform: scale(0.95);
 }
 
 .quick-links {
@@ -868,21 +962,20 @@ a, .logo {
 /* Content Top Bar */
 .content-topbar {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  justify-content: flex-end;
+  align-items: flex-end;
   padding: 0.5rem 2rem;
   background: var(--bg-primary);
-  border-bottom: 1px solid var(--border-color);
   position: sticky;
   top: 0;
   z-index: 50;
-  min-height: 50px;
+  height: 80px;
 }
 
 .topbar-nav {
   flex: 1;
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
 }
 
 
@@ -914,11 +1007,11 @@ a, .logo {
 
 .topbar-links {
   display: flex;
-  gap: 2rem;
+  gap: 1.5rem;
   list-style: none;
   margin: 0;
   padding: 0;
-  align-items: center;
+  align-items: flex-end;
 }
 
 .topbar-links li {
@@ -934,6 +1027,7 @@ a, .logo {
   border-radius: 6px;
   transition: all 0.3s ease;
   font-family: "Computer Modern Sans", "Arial", sans-serif;
+  font-size: 16px;
 }
 
 .topbar-links a:hover {
@@ -943,26 +1037,25 @@ a, .logo {
 
 /* Content theme toggle */
 .content-topbar .theme-toggle {
-  background: var(--accent-color);
+  background: transparent;
   border: none;
-  border-radius: 6px;
-  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  padding: 0.75rem;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 18px;
-  color: white;
-  box-shadow: 0 2px 8px var(--shadow);
+  color: var(--accent-color);
   transition: all 0.3s ease;
-  height: auto;
-  min-height: 40px;
+  height: 40px;
+  width: 40px;
   font-family: "Computer Modern Sans", "Arial", sans-serif;
 }
 
 .content-topbar .theme-toggle:hover {
-  background: var(--bg-secondary);
-  color: var(--accent-color);
+  background: var(--accent-color);
+  color: white;
   transform: none;
 }
 
@@ -1016,14 +1109,15 @@ a, .logo {
     top: 0;
     left: 0;
     right: 0;
-    z-index: 1000;
+  z-index: 1000;
     background: var(--bg-primary);
     box-shadow: 0 2px 10px var(--shadow);
     padding: 0.5rem 1rem;
+    height: 80px;
   }
   
   body {
-    padding-top: 60px;
+    padding-top: 100px;
   }
   
   .content-area {
@@ -1056,7 +1150,7 @@ a, .logo {
 
 .main-content {
   flex: 1;
-  padding: 3rem 2rem;
+  padding: 1rem 0;
   max-width: none;
   margin: 0;
   width: 100%;
@@ -1135,7 +1229,7 @@ a, .logo {
 .section-title {
   font-size: 2.2rem;
   font-weight: 600;
-  text-align: center;
+  text-align: left !important;
   margin-bottom: 2rem;
   margin-top: 1rem;
   color: var(--text-primary);
@@ -1145,26 +1239,9 @@ a, .logo {
 .news-container {
   max-width: none;
   margin: 0;
-  padding: 0 1rem;
+  padding: 0;
 }
 
-.news-item {
-  display: flex;
-  gap: 2.5rem;
-  margin-bottom: 2.5rem;
-  padding: 2rem;
-  background: var(--bg-secondary);
-  border-radius: 8px;
-  transition: all 0.3s ease;
-  max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.news-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px var(--shadow);
-}
 
 .news-date {
   font-weight: 600;
@@ -1172,18 +1249,8 @@ a, .logo {
   min-width: 100px;
 }
 
-.news-content {
-  flex: 1;
-  color: var(--text-primary);
-}
 
 /* About Section */
-.about-content {
-  max-width: none;
-  margin: 0;
-  line-height: 1.8;
-  padding: 0 0.5rem;
-}
 
 .about-content p {
   margin-bottom: 1.8rem;
@@ -1261,7 +1328,7 @@ a, .logo {
 .research-container {
   max-width: none;
   margin: 0;
-  padding: 0 1rem;
+  padding: 0;
 }
 
 .research-item {
@@ -1270,9 +1337,6 @@ a, .logo {
   border-radius: 12px;
   margin-bottom: 3rem;
   transition: all 0.3s ease;
-  max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 .research-item:hover {
@@ -1346,7 +1410,7 @@ a, .logo {
 .projects-container {
   max-width: none;
   margin: 0;
-  padding: 0 1rem;
+  padding: 0;
 }
 
 .project-item {
@@ -1355,9 +1419,6 @@ a, .logo {
   border-radius: 8px;
   margin-bottom: 2.5rem;
   transition: all 0.3s ease;
-  max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 .project-item:hover {
@@ -1396,8 +1457,6 @@ a, .logo {
     width: 100%;
     height: auto;
     padding: 1rem;
-    border-right: none;
-    border-bottom: 1px solid var(--border-color);
   }
   
   .content-area {
@@ -1406,6 +1465,7 @@ a, .logo {
   
   .content-topbar {
     padding: 0.5rem 1rem;
+    height: 80px;
   }
   
   .topbar-links {
@@ -1419,21 +1479,18 @@ a, .logo {
   }
   
   .main-content {
-    padding: 2rem 1.5rem;
+    padding: 1rem 0;
     max-width: none;
   }
   
   .action-buttons {
-    flex-direction: row;
     flex-wrap: wrap;
     gap: 0.5rem;
-    justify-content: center;
   }
   
   .btn {
     width: 2.5rem;
     height: 2.5rem;
-    padding: 0.5rem;
   }
   
   .btn i {
@@ -1598,7 +1655,6 @@ a, .logo {
 /* ===== COMPONENT STYLES ===== */
 
 /* Buttons */
-/* Removed duplicate button styles */
 
 .details-container {
   background-color: var(--bg-secondary);

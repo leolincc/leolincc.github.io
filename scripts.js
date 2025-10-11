@@ -185,3 +185,74 @@ document.addEventListener('DOMContentLoaded', function() {
     console.error('Error initializing page:', error);
   }
 });
+
+// Email copy functionality
+function copyEmail() {
+  const email = 'leolincc26@gmail.com';
+  
+  // Try to use the modern Clipboard API first
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(email).then(() => {
+      showCopySuccess();
+    }).catch(() => {
+      fallbackCopyTextToClipboard(email);
+    });
+  } else {
+    // Fallback for older browsers
+    fallbackCopyTextToClipboard(email);
+  }
+}
+
+function fallbackCopyTextToClipboard(text) {
+  const textArea = document.createElement("textarea");
+  textArea.value = text;
+  
+  // Avoid scrolling to bottom
+  textArea.style.top = "0";
+  textArea.style.left = "0";
+  textArea.style.position = "fixed";
+  textArea.style.opacity = "0";
+  
+  document.body.appendChild(textArea);
+  textArea.focus();
+  textArea.select();
+  
+  try {
+    const successful = document.execCommand('copy');
+    if (successful) {
+      showCopySuccess();
+    } else {
+      showCopyError();
+    }
+  } catch (err) {
+    showCopyError();
+  }
+  
+  document.body.removeChild(textArea);
+}
+
+function showCopySuccess() {
+  const btn = document.querySelector('.copy-email-btn');
+  const originalContent = btn.innerHTML;
+  
+  btn.innerHTML = '<i class="fas fa-check"></i>';
+  btn.style.color = '#28a745';
+  
+  setTimeout(() => {
+    btn.innerHTML = originalContent;
+    btn.style.color = '';
+  }, 2000);
+}
+
+function showCopyError() {
+  const btn = document.querySelector('.copy-email-btn');
+  const originalContent = btn.innerHTML;
+  
+  btn.innerHTML = '<i class="fas fa-times"></i>';
+  btn.style.color = '#dc3545';
+  
+  setTimeout(() => {
+    btn.innerHTML = originalContent;
+    btn.style.color = '';
+  }, 2000);
+}
