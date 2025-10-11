@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Chia-Chun Lin (林家均) </title>
-    <meta name="description" content="Chia-Chun Lin - Firmware Engineer at Silicon Motion, ML Researcher specializing in reinforcement learning and change detection">
-    <meta name="keywords" content="firmware engineer, machine learning, reinforcement learning, embedded systems, Silicon Motion">
+    <title>News - Chia-Chun Lin (林家均) </title>
+    <meta name="description" content="News - Chia-Chun Lin - Firmware Engineer at Silicon Motion, ML Researcher specializing in reinforcement learning and change detection">
+    <meta name="keywords" content="news, firmware engineer, machine learning, reinforcement learning, embedded systems, Silicon Motion">
     <meta name="author" content="Chia-Chun Lin">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://leolincc.github.io/">
+    <link rel="canonical" href="https://leolincc.github.io/news.html">
     
      <!-- Preload critical resources -->
      <link rel="preload" href="style.css" as="style">
@@ -60,16 +60,13 @@
           
            <!-- Action Buttons -->
            <div class="action-buttons">
-             <a href="./assets/resume.pdf" class="btn" target="_blank" rel="noopener noreferrer" aria-label="Download CV">
-               <i class="fas fa-file-alt"></i>
+             <a href="./assets/resume.pdf" class="profile-btn" target="_blank" rel="noopener noreferrer" aria-label="Download CV">
+               CV
              </a>
-             <a href="#education" class="btn" aria-label="Education">
-               <i class="fas fa-graduation-cap"></i>
-             </a>
-             <a href="https://github.com/leolincc" class="btn" target="_blank" rel="noopener noreferrer" aria-label="Visit GitHub">
+             <a href="https://github.com/leolincc" class="profile-btn" target="_blank" rel="noopener noreferrer" aria-label="Visit GitHub">
                <i class="fab fa-github"></i>
              </a>
-             <a href="https://linkedin.com/in/chia-chun-lin-80501621b" class="btn" target="_blank" rel="noopener noreferrer" aria-label="Visit LinkedIn">
+             <a href="https://linkedin.com/in/chia-chun-lin-80501621b" class="profile-btn" target="_blank" rel="noopener noreferrer" aria-label="Visit LinkedIn">
                <i class="fab fa-linkedin"></i>
              </a>
            </div>
@@ -100,7 +97,7 @@
           <div class="topbar-nav">
             <ul class="topbar-links">
               <li><a href="index.html" aria-label="Home page">Home</a></li>
-              <li><a href="news.html" aria-label="News page">News</a></li>
+              <li><a href="news.html" class="active" aria-label="News page">News</a></li>
               <li><a href="about.html" aria-label="About page">About</a></li>
               <li><a href="index.html#skills" aria-label="Skills section">Skills</a></li>
               <li><a href="projects.html" aria-label="Projects page">Projects</a></li>
@@ -119,7 +116,7 @@
           </button>
           <div class="menu-links" role="menu">
             <li role="none"><a href="index.html" onclick="toggleMenu()" role="menuitem">Home</a></li>
-            <li role="none"><a href="news.html" onclick="toggleMenu()" role="menuitem">News</a></li>
+            <li role="none"><a href="news.html" class="active" onclick="toggleMenu()" role="menuitem">News</a></li>
             <li role="none"><a href="about.html" onclick="toggleMenu()" role="menuitem">About</a></li>
             <li role="none"><a href="index.html#skills" onclick="toggleMenu()" role="menuitem">Skills</a></li>
             <li role="none"><a href="projects.html" onclick="toggleMenu()" role="menuitem">Projects</a></li>
@@ -133,87 +130,7 @@
         </nav>
          <!-- Main Content -->
          <main class="main-content">
-           <!-- Overview Section -->
-           <section id="overview" aria-labelledby="overview-title">
-             <h1 id="overview-title" class="section-title">Overview</h1>
-             <div class="overview-content">
-               <p>
-                 I'm a firmware and machine learning enthusiast with a master's degree in Communication Engineering from <em>National Yang Ming Chiao Tung University (NYCU)</em>, Taiwan. 
-               </p>
-               <p>
-                 My research focused on <strong>reinforcement learning</strong> and <strong>change detection</strong>, where I developed a novel piecewise stationary restless bandit model and a low-complexity adaptive algorithm for resource allocation in non-stationary communication systems.
-               </p>
-               <p>
-                 I will soon begin my career as an <strong>Enterprise SSD Front-End Firmware Engineer</strong> at <em>Silicon Motion</em>, where I aim to bridge theoretical modeling with practical system implementation.
-               </p>
-               <div class="overview-actions">
-                 <a href="about.html" class="btn">Read More</a>
-                 <a href="research.html" class="btn">View Research</a>
-        </div>
-      </div>
-    </section>
-
-           <!-- Skills Section -->
-           <section id="skills" aria-labelledby="skills-title">
-             <h1 id="skills-title" class="section-title">Skills</h1>
-             <div class="skills-grid">
-               <div class="skill-category">
-                 <h3>Machine Learning</h3>
-                 <div class="skill-tags">
-                   <span class="skill-tag">Reinforcement Learning</span>
-                   <span class="skill-tag">Multi-arm Bandit</span>
-                   <span class="skill-tag">Change Detection</span>
-                   <span class="skill-tag">Optimization</span>
-                 </div>
-               </div>
-               <div class="skill-category">
-                 <h3>Programming</h3>
-                 <div class="skill-tags">
-                   <span class="skill-tag">Python</span>
-                   <span class="skill-tag">C/C++</span>
-                   <span class="skill-tag">MATLAB</span>
-                   <span class="skill-tag">JavaScript</span>
-                 </div>
-               </div>
-               <div class="skill-category">
-                 <h3>Embedded Systems</h3>
-                 <div class="skill-tags">
-                   <span class="skill-tag">Firmware Development</span>
-                   <span class="skill-tag">NVMe Protocol</span>
-                   <span class="skill-tag">ARM Cortex-M</span>
-                   <span class="skill-tag">RTOS</span>
-                 </div>
-        </div>
-            </div>
-           </section>
-
-           <!-- Education Section -->
-           <section id="education" aria-labelledby="education-title">
-             <h1 id="education-title" class="section-title">Education</h1>
-             <div class="education-timeline">
-               <div class="timeline-item">
-                 <div class="timeline-icon">🎓</div>
-                 <div class="timeline-content">
-                   <div class="timeline-date">Sep 2022 - Dec 2024</div>
-                   <h3>M.Sc. in Communication Engineering</h3>
-                   <p><em>National Yang Ming Chiao Tung University (NYCU)</em>, Taiwan</p>
-                   <p>Research focus: Reinforcement Learning, Multi-arm Bandit, Change Detection</p>
-            </div>
-          </div>
-               
-                 <div class="timeline-item">
-                   <div class="timeline-icon">🎓</div>
-                   <div class="timeline-content">
-                     <div class="timeline-date">Sep 2018 - Jun 2022</div>
-                     <h3>B.Sc. in Communication Engineering</h3>
-                     <p><em>National Taipei University</em>, Taiwan</p>
-                     <p>Focus: Software Engineering, Data Structures, Algorithms</p>
-          </div>
-        </div>
-      </div>
-    </section>
-            
-           <!-- Featured News Section -->
+           <!-- News Section -->
            <section id="news" aria-labelledby="news-title">
              <h1 id="news-title" class="section-title">🗞️ Latest News</h1>
              <div class="news-content">
@@ -233,70 +150,8 @@
                    <div class="news-text">🔬 Graduate Research Assistant at National Yang Ming Chiao Tung University (NYCU) - Part-time, Taiwan · Hybrid</div>
                 </div>
                 </div>
-               <div class="news-actions">
-                 <a href="news.html" class="btn">View All News</a>
-            </div>
-          </div>
            </section>
-            
-          <section id="research" aria-labelledby="research-title">
-            <h1 id="research-title" class="section-title">Research</h1>
-            <div class="research-content">
-              <!-- RESEARCH ITEM TEMPLATE - 複製這個結構來添加新的 research item -->
-              <div class="research-item">
-                <h3>Piecewise Stationary Restless Bandit for Resource Allocation</h3>
-                <p><em>Master's Thesis - Dec 2024</em></p>
-                <p>Developed a novel piecewise stationary restless bandit model and a low-complexity adaptive algorithm for resource allocation in non-stationary communication systems. The algorithm addresses the challenge of change detection in dynamic environments while maintaining computational efficiency.</p>
-                <div class="research-tags">
-                  <span class="tag">#Reinforcement Learning</span>
-                  <span class="tag">#Multi-arm Bandit</span>
-                  <span class="tag">#Change Detection</span>
-                  <span class="tag">#Resource Allocation</span>
-                </div>
-                </div>
-              
-              <div class="research-item">
-                <h3>Adaptive Algorithms for Non-stationary Communication Systems</h3>
-                <p><em>Research Project - Sep 2024</em></p>
-                <p>Investigated the application of restless bandit algorithms in wireless communication systems, focusing on OFDM and MIMO technologies. Developed theoretical frameworks for handling non-stationary environments in communication resource allocation.</p>
-                <div class="research-tags">
-                  <span class="tag">#Wireless Communication</span>
-                  <span class="tag">#Signal Processing</span>
-                  <span class="tag">#Optimization</span>
-                </div>
-                </div>
-              <!-- END RESEARCH ITEM TEMPLATE -->
-            </div>
-    </section>
-            
-          <!-- Featured Projects Section -->
-          <section id="projects" aria-labelledby="projects-title">
-            <h1 id="projects-title" class="section-title">Featured Projects</h1>
-            <div class="projects-content">
-              <div class="project-item">
-                <h3>Machine Learning Algorithms Implementation</h3>
-                <p><em>Educational Project - 2024</em></p>
-                <p>Implementation of various bandit algorithms including UCB, Thompson Sampling, and EXP3 for educational purposes. Developed comprehensive testing frameworks and performance analysis tools.</p>
-                <div class="project-links">
-                  <a href="https://github.com/leolincc" class="btn" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </div>
-          </div>
-              
-              <div class="project-item">
-                <h3>Embedded Systems Projects</h3>
-                <p><em>Firmware Development - 2023-2024</em></p>
-                <p>Firmware development projects focusing on embedded systems, IoT devices, and real-time processing. Experience with ARM Cortex-M microcontrollers and RTOS implementations.</p>
-                <div class="project-links">
-                  <a href="https://github.com/leolincc" class="btn" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </div>
-          </div>
-            </div>
-            <div class="projects-actions">
-              <a href="projects.html" class="btn">View All Projects</a>
-            </div>
-    </section>
-            
-        </main>
+         </main>
       </div>
         </div>
     <!-- Scripts -->

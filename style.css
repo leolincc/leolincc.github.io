@@ -1,8 +1,8 @@
-/* ===== STABLE LAYOUT SYSTEM ===== */
+/* ===== STABLE WEBSITE DESIGN - CONSISTENT EVERY TIME ===== */
 
-/* CSS Variables */
+/* CSS Variables - 固定主題色彩 */
 :root {
-  /* Day Theme: White background, black text, gray buttons */
+  /* Day Theme */
   --bg-primary: #ffffff;
   --bg-secondary: #f8f9fa;
   --text-primary: #000000;
@@ -14,7 +14,7 @@
 }
 
 [data-theme="night"] {
-  /* Night Theme: Black background, white text, purple buttons */
+  /* Night Theme */
   --bg-primary: #000000;
   --bg-secondary: #1a1a1a;
   --text-primary: #ffffff;
@@ -40,17 +40,18 @@ body {
   transition: all 0.3s ease;
 }
 
-/* Main Layout Container */
+/* Main Layout Container - 固定布局 */
 .main-layout {
   display: flex;
   min-height: 100vh;
   width: 100%;
   position: relative;
-  max-width: 80%;
-  margin: 0 auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 10%;
 }
 
-/* Left Sidebar - Fixed Position */
+/* Left Sidebar - 固定位置 */
 .sidebar {
   position: fixed;
   top: 0;
@@ -61,49 +62,46 @@ body {
   padding: 2rem 1rem;
   overflow-y: auto;
   z-index: 100;
-  border-right: 1px solid var(--border-color);
 }
 
-/* Right Content Area - Offset by Sidebar */
+/* Right Content Area - 固定偏移 */
 .content-area {
   margin-left: 30%;
-  width: 70%;
+  width: 60%;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   position: relative;
 }
 
-/* Content Top Bar - Fixed within Content Area */
+/* Content Top Bar - 固定位置 */
 .content-topbar {
   position: fixed;
   top: 0;
   left: 30%;
   right: 10%;
-  height: 80px;
+  height: 75px;
   background: var(--bg-primary);
   display: flex;
   justify-content: flex-end;
   align-items: flex-end;
-  padding: 0.5rem 2rem;
+  padding: 0.25rem 1rem;
   z-index: 50;
-  border-bottom: 1px solid var(--border-color);
 }
 
-/* Main Content - Offset by Topbar */
+/* Main Content - 固定偏移 */
 .main-content {
-  margin-top: 80px;
-  padding: 2rem 3rem;
+  margin-top: 75px;
+  padding: 2rem 0;
   flex: 1;
-  max-width: 1000px;
-  margin-left: auto;
-  margin-right: auto;
   width: 100%;
+  max-width: none;
   line-height: 1.8;
   background: var(--bg-primary);
+  box-sizing: border-box;
 }
 
-/* Profile Info in Sidebar */
+/* Profile Info - 固定布局 */
 .profile-info {
   text-align: center;
   display: flex;
@@ -140,39 +138,80 @@ body {
   font-family: "Computer Modern Sans", "Arial", sans-serif;
 }
 
-/* Action Buttons */
+/* Action Buttons - 固定布局 */
 .action-buttons {
   display: flex;
-  gap: 0.5rem;
+  gap: 1rem;
   margin-bottom: 2rem;
-  justify-content: center;
+  justify-content: space-between;
   flex-wrap: nowrap;
 }
 
-/* 統一按鈕樣式 */
+/* Profile 按鈕樣式 - 長方形並平均分配 */
+.profile-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  height: 2rem;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border: none;
+  font-family: "Computer Modern Sans", "Arial", sans-serif;
+  font-size: 0.8rem;
+  cursor: pointer;
+  background: transparent;
+  color: var(--accent-color);
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.profile-btn:hover {
+  transform: translateY(-2px);
+  background: var(--accent-color);
+  color: white;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.profile-btn i {
+  font-size: 1rem;
+  margin: 0;
+  line-height: 1;
+}
+
+/* CV 按鈕特殊樣式 */
+.profile-btn:first-child {
+  font-weight: 700;
+}
+
+/* 基本按鈕樣式 - 用於內容區域 */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.5rem 0.75rem;
+  padding: 0.75rem 1.5rem;
   border-radius: 6px;
   text-decoration: none;
   font-weight: 500;
   transition: all 0.3s ease;
-  border: none !important;
+  border: none;
   font-family: "Computer Modern Sans", "Arial", sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   cursor: pointer;
-  background: transparent !important;
-  color: var(--accent-color) !important;
+  background: transparent;
+  color: var(--accent-color);
   box-sizing: border-box;
-  min-height: 2rem;
+  min-width: 120px;
+  text-align: center;
 }
 
 .btn:hover {
   transform: translateY(-2px);
-  background: var(--accent-color) !important;
-  color: white !important;
+  background: var(--accent-color);
+  color: white;
   box-shadow: 0 4px 12px var(--shadow);
 }
 
@@ -181,14 +220,6 @@ body {
   margin-right: 0.5rem;
 }
 
-.btn:only-child i {
-  margin-right: 0;
-}
-
-.btn-text {
-  font-size: 0.9rem;
-  font-weight: 600;
-}
 
 /* Location and Email Sections */
 .location-section {
@@ -199,6 +230,10 @@ body {
   margin-bottom: 0.5rem;
   color: var(--text-secondary);
   font-size: 0.9rem;
+}
+
+.location-section i {
+  font-size: 1rem;
 }
 
 .email-section {
@@ -218,7 +253,11 @@ body {
   color: var(--accent-color);
   text-decoration: none;
   transition: color 0.3s ease;
-  font-size: 1.2rem;
+  font-size: 1rem;
+}
+
+.email-link i {
+  font-size: 1rem;
 }
 
 .email-link:hover {
@@ -238,12 +277,16 @@ body {
   padding: 0.5rem;
   border-radius: 4px;
   transition: all 0.3s ease;
-  font-size: 1.1rem;
+  font-size: 1rem;
+}
+
+.copy-email-btn i {
+  font-size: 1rem;
 }
 
 .copy-email-btn:hover {
   background: var(--accent-color);
-  color: var(--bg-color);
+  color: var(--bg-primary);
   transform: scale(1.1);
 }
 
@@ -276,11 +319,11 @@ body {
   color: var(--text-primary);
   text-decoration: none;
   font-weight: 500;
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
   transition: all 0.3s ease;
   font-family: "Computer Modern Sans", "Arial", sans-serif;
-  font-size: 16px;
+  font-size: 14px;
 }
 
 .topbar-links a:hover {
@@ -288,30 +331,30 @@ body {
   color: var(--accent-color);
 }
 
-/* Theme Toggle Button - 統一按鈕格式 */
+/* Theme Toggle Button */
 .content-topbar .theme-toggle {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem 1.5rem;
-  border-radius: 6px;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
   text-decoration: none;
   font-weight: 500;
   transition: all 0.3s ease;
-  border: none !important;
+  border: none;
   font-family: "Computer Modern Sans", "Arial", sans-serif;
-  font-size: 0.9rem;
+  font-size: 14px;
   cursor: pointer;
-  background: transparent !important;
-  color: var(--accent-color) !important;
+  background: transparent;
+  color: var(--accent-color);
   box-sizing: border-box;
-  min-height: 2.5rem;
+  min-height: 1.5rem;
 }
 
 .content-topbar .theme-toggle:hover {
   transform: translateY(-2px);
-  background: var(--accent-color) !important;
-  color: white !important;
+  background: var(--accent-color);
+  color: white;
   box-shadow: 0 4px 12px var(--shadow);
 }
 
@@ -399,7 +442,7 @@ body {
 
 /* Section Styles */
 section {
-  padding: 3rem 0;
+  padding: 3rem 1rem;
   margin: 0;
   box-sizing: border-box;
   min-height: fit-content;
@@ -407,17 +450,13 @@ section {
   max-width: none;
   margin-top: 0;
   margin-bottom: 3rem;
-  border-bottom: 1px solid var(--border-color);
-}
-
-section:last-child {
-  border-bottom: none;
+  display: block;
 }
 
 .section-title {
   font-size: 2.5rem;
   font-weight: 700;
-  text-align: left !important;
+  text-align: left;
   margin-bottom: 2.5rem;
   margin-top: 0;
   color: var(--text-primary);
@@ -427,6 +466,11 @@ section:last-child {
 }
 
 /* About Section */
+.about-content {
+  width: 100%;
+  max-width: none;
+}
+
 .about-content p {
   margin-bottom: 2rem;
   font-size: 1.1rem;
@@ -447,6 +491,8 @@ section:last-child {
 /* Overview Section */
 .overview-content {
   text-align: left;
+  width: 100%;
+  max-width: none;
 }
 
 .overview-actions {
@@ -484,7 +530,6 @@ section:last-child {
   padding: 0.4rem 0.8rem;
   border-radius: 20px;
   font-size: 0.9rem;
-  border: 1px solid var(--border-color);
   transition: all 0.3s ease;
 }
 
@@ -501,6 +546,11 @@ section:last-child {
 }
 
 /* Project Categories */
+.projects-content {
+  max-width: none;
+  margin: 0;
+}
+
 .project-category {
   margin-bottom: 3rem;
 }
@@ -522,6 +572,11 @@ section:last-child {
 }
 
 /* Research Items */
+.research-content {
+  max-width: none;
+  margin: 0;
+}
+
 .research-item.featured {
   border: 2px solid var(--accent-color);
   background: var(--bg-secondary);
@@ -574,10 +629,10 @@ section:last-child {
   flex-wrap: wrap;
 }
 
-/* News Content - Simple List Format */
+/* News Content */
 .news-content {
-  max-width: 800px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
 }
 
 .news-bulletin {
@@ -593,7 +648,6 @@ section:last-child {
   border-radius: 0;
   border-left: 4px solid var(--accent-color);
   transition: all 0.3s ease;
-  border-bottom: 1px solid var(--border-color);
 }
 
 .news-item:first-child {
@@ -602,12 +656,10 @@ section:last-child {
 
 .news-item:last-child {
   border-radius: 0 0 8px 8px;
-  border-bottom: none;
 }
 
 .news-item:only-child {
   border-radius: 8px;
-  border-bottom: none;
 }
 
 .news-item:hover {
@@ -628,37 +680,66 @@ section:last-child {
   margin: 0;
 }
 
-/* Education Content - Simple List Format */
+/* Education Content - True Timeline */
 .education-timeline {
-  max-width: 800px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
+  position: relative;
+  padding-left: 2rem;
+}
+
+.education-timeline::before {
+  content: '';
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent-color);
 }
 
 .timeline-item {
-  background: var(--bg-secondary);
-  padding: 1.5rem;
-  margin-bottom: 1rem;
-  border-radius: 8px;
-  border-left: 4px solid var(--accent-color);
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
+  position: relative;
+  margin-bottom: 2rem;
+  padding-left: 2rem;
 }
 
-.timeline-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px var(--shadow);
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -1.5rem;
+  top: 0.5rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  border: 3px solid var(--bg-primary);
+  z-index: 1;
 }
 
 .timeline-icon {
-  font-size: 1.5rem;
-  flex-shrink: 0;
-  margin-top: 0.2rem;
+  position: absolute;
+  left: -2rem;
+  top: 0;
+  font-size: 1.2rem;
+  color: var(--accent-color);
+  background: var(--bg-primary);
+  padding: 0.2rem;
+  border-radius: 50%;
+  z-index: 2;
 }
 
 .timeline-content {
-  flex: 1;
+  background: var(--bg-secondary);
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.timeline-content:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--shadow);
 }
 
 .timeline-date {
@@ -740,14 +821,13 @@ section:last-child {
   margin-top: 1.5rem;
 }
 
-/* 移除重複的按鈕樣式 - 統一使用 .btn */
-
 /* Responsive Design */
 @media (max-width: 768px) {
   .main-layout {
-    flex-direction: column;
+  flex-direction: column;
     max-width: 100%;
     margin: 0;
+    padding: 0;
   }
   
   .sidebar {
@@ -796,6 +876,7 @@ section:last-child {
   .main-layout {
     max-width: 100%;
     margin: 0;
+    padding: 0 10%;
   }
   
   .sidebar {
@@ -808,14 +889,14 @@ section:last-child {
     top: 0;
     left: 30%;
     right: 10%;
-    height: 80px;
+    height: 75px;
     background: var(--bg-primary);
-    padding: 0.5rem 2rem;
+    padding: 0.25rem 1rem;
   }
   
   .content-area {
     margin-left: 30%;
-    width: 70%;
+    width: 60%;
   }
   
   .content-topbar .hamburger-icon {
@@ -828,12 +909,16 @@ section:last-child {
 }
 
 @media (min-width: 1201px) {
+  .main-layout {
+    padding: 0 10%;
+  }
+  
   .content-topbar .hamburger-icon {
     display: none;
   }
   
   .content-topbar .topbar-links {
-    display: flex;
+  display: flex;
   }
   
   .content-topbar .menu-links {
@@ -841,7 +926,7 @@ section:last-child {
   }
 }
 
-  
+@media (max-width: 480px) {
   .topbar-links a {
     padding: 0.4rem 0.8rem;
     font-size: 0.9rem;
@@ -854,16 +939,16 @@ section:last-child {
   
   .action-buttons {
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 1rem;
   }
   
-  .action-buttons .btn {
+  .action-buttons .profile-btn {
     width: 2rem;
     height: 2rem;
-    padding: 0.4rem 0.6rem;
+    padding: 0;
   }
   
-  .action-buttons .btn i {
+  .action-buttons .profile-btn i {
     font-size: 0.9rem;
   }
 }

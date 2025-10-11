@@ -50,8 +50,7 @@
     <!-- Main Content Layout -->
     <div class="main-layout">
       <!-- Left Sidebar (30%) -->
-      <div class="sidebar">
-        <!-- Profile Section -->
+      <aside class="sidebar" role="complementary" aria-label="Profile information">
         <div class="profile-info">
           <div class="profile-image">
             <img src="./assets/profile-pic.png" alt="Chia-Chun Lin profile picture" width="120" height="120" />
@@ -61,16 +60,13 @@
           
            <!-- Action Buttons -->
            <div class="action-buttons">
-             <a href="./assets/resume.pdf" class="btn" target="_blank" rel="noopener noreferrer" aria-label="Download CV">
-               <i class="fas fa-file-alt"></i>
+             <a href="./assets/resume.pdf" class="profile-btn" target="_blank" rel="noopener noreferrer" aria-label="Download CV">
+               CV
              </a>
-             <a href="#education" class="btn" aria-label="Education">
-               <i class="fas fa-graduation-cap"></i>
-             </a>
-             <a href="https://github.com/leolincc" class="btn" target="_blank" rel="noopener noreferrer" aria-label="Visit GitHub">
+             <a href="https://github.com/leolincc" class="profile-btn" target="_blank" rel="noopener noreferrer" aria-label="Visit GitHub">
                <i class="fab fa-github"></i>
              </a>
-             <a href="https://linkedin.com/in/chia-chun-lin-80501621b" class="btn" target="_blank" rel="noopener noreferrer" aria-label="Visit LinkedIn">
+             <a href="https://linkedin.com/in/chia-chun-lin-80501621b" class="profile-btn" target="_blank" rel="noopener noreferrer" aria-label="Visit LinkedIn">
                <i class="fab fa-linkedin"></i>
              </a>
            </div>
@@ -81,7 +77,7 @@
             <span>Taiwan 🇹🇼</span>
           </div>
           
-          <!-- Email -->
+          <!-- Email Display -->
           <div class="email-section">
             <a href="mailto:leolincc26@gmail.com" class="email-link" aria-label="Send email to leolincc26@gmail.com">
               <i class="fas fa-envelope"></i>
@@ -92,17 +88,17 @@
             </button>
           </div>
         </div>
-      </div>
-
+      </aside>
+      
       <!-- Right Content Area (70%) -->
       <div class="content-area">
-        <!-- Content Top Bar -->
-        <nav class="content-topbar">
+        <!-- Top Navigation Bar -->
+        <nav class="content-topbar" role="navigation" aria-label="Content navigation">
           <div class="topbar-nav">
             <ul class="topbar-links">
               <li><a href="index.html" aria-label="Home page">Home</a></li>
               <li><a href="news.html" aria-label="News page">News</a></li>
-              <li><a href="about.html" aria-label="About page" class="active">About</a></li>
+              <li><a href="about.html" class="active" aria-label="About page">About</a></li>
               <li><a href="index.html#skills" aria-label="Skills section">Skills</a></li>
               <li><a href="projects.html" aria-label="Projects page">Projects</a></li>
               <li><a href="research.html" aria-label="Research page">Research</a></li>
@@ -113,18 +109,15 @@
               </li>
             </ul>
           </div>
-          
-          <!-- Hamburger Menu -->
-          <button class="hamburger-icon" onclick="toggleMenu()" aria-label="Toggle navigation menu">
-            <span></span>
-            <span></span>
-            <span></span>
+          <button class="hamburger-icon" onclick="toggleMenu()" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
           </button>
-          
           <div class="menu-links" role="menu">
             <li role="none"><a href="index.html" onclick="toggleMenu()" role="menuitem">Home</a></li>
             <li role="none"><a href="news.html" onclick="toggleMenu()" role="menuitem">News</a></li>
-            <li role="none"><a href="about.html" onclick="toggleMenu()" role="menuitem" class="active">About</a></li>
+            <li role="none"><a href="about.html" class="active" onclick="toggleMenu()" role="menuitem">About</a></li>
             <li role="none"><a href="index.html#skills" onclick="toggleMenu()" role="menuitem">Skills</a></li>
             <li role="none"><a href="projects.html" onclick="toggleMenu()" role="menuitem">Projects</a></li>
             <li role="none"><a href="research.html" onclick="toggleMenu()" role="menuitem">Research</a></li>
@@ -212,7 +205,7 @@
            </section>
          </main>
       </div>
-    </div>
+        </div>
     <!-- Scripts -->
     <script src="scripts.js" defer></script>
   </body>
