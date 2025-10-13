@@ -100,30 +100,35 @@
               <li><a href="news.html" aria-label="News page">News</a></li>
               <li><a href="about.html" aria-label="About page">About</a></li>
               <li><a href="index.html#skills" aria-label="Skills section">Skills</a></li>
+              <li><a href="index.html#education" aria-label="Education section">Education</a></li>
               <li><a href="projects.html" aria-label="Projects page">Projects</a></li>
               <li><a href="research.html" aria-label="Research page">Research</a></li>
               <li>
                 <button class="theme-toggle" onclick="toggleTheme()" id="content-theme-toggle" aria-label="Toggle dark mode">
-                  <span id="content-theme-icon" aria-hidden="true">🌙</span>
+                  <span id="content-theme-icon" aria-hidden="true" class="emoji-fallback">🌙</span>
                 </button>
               </li>
             </ul>
           </div>
+          
+          <!-- Mobile hamburger menu -->
           <button class="hamburger-icon" onclick="toggleMenu()" aria-label="Toggle navigation menu" aria-expanded="false">
             <span></span>
             <span></span>
             <span></span>
           </button>
           <div class="menu-links" role="menu">
+            <button class="close-btn" onclick="toggleMenu()" aria-label="Close menu">×</button>
             <li role="none"><a href="index.html" class="active" onclick="toggleMenu()" role="menuitem">Home</a></li>
             <li role="none"><a href="news.html" onclick="toggleMenu()" role="menuitem">News</a></li>
             <li role="none"><a href="about.html" onclick="toggleMenu()" role="menuitem">About</a></li>
             <li role="none"><a href="index.html#skills" onclick="toggleMenu()" role="menuitem">Skills</a></li>
+            <li role="none"><a href="index.html#education" onclick="toggleMenu()" role="menuitem">Education</a></li>
             <li role="none"><a href="projects.html" onclick="toggleMenu()" role="menuitem">Projects</a></li>
             <li role="none"><a href="research.html" onclick="toggleMenu()" role="menuitem">Research</a></li>
             <li role="none">
               <button class="theme-toggle" onclick="toggleMenu(); toggleTheme();" aria-label="Toggle dark mode">
-                <span aria-hidden="true">🌙</span>
+                <span aria-hidden="true" class="emoji-fallback">🌙</span>
               </button>
             </li>
           </div>
@@ -136,17 +141,16 @@
             <h1 id="overview-title" class="section-title">Overview</h1>
             <div class="overview-content">
               <p>
-                I'm a firmware and machine learning enthusiast with a master's degree in Communication Engineering from <em>National Yang Ming Chiao Tung University (NYCU)</em>, Taiwan. 
+                I'm Chia-Chun (Leo) Lin, a recent M.S. graduate in Communication Engineering from <em>National Yang Ming Chiao Tung University (NYCU)</em>. My research explored machine learning and reinforcement learning, proposing an adaptive framework for decision-making in dynamic environments.
               </p>
               <p>
-                My research focused on <strong>reinforcement learning</strong> and <strong>change detection</strong>, where I developed a novel piecewise stationary restless bandit model and a low-complexity adaptive algorithm for resource allocation in non-stationary communication systems.
+                I'm currently exploring my career direction, with a growing interest in <strong>algorithm design</strong> and <strong>system / architecture thinking</strong> – connecting theory to practical system performance.
               </p>
               <p>
-                I will soon begin my career as an <strong>Enterprise SSD Front-End Firmware Engineer</strong> at <em>Silicon Motion</em>, where I aim to bridge theoretical modeling with practical system implementation.
+                I'm fascinated by how algorithms shape system behavior and efficiency, with main interests in algorithm design and optimization, system-level thinking and architecture, and bridging theory with real-world applications.
               </p>
-              <div class="overview-actions">
-                <a href="about.html" class="btn">Read More</a>
-                <a href="research.html" class="btn">View Research</a>
+              <div class="overview-actions" style="justify-content: center;">
+                <a href="about.html" class="btn" style="padding: 0.3rem 3rem; min-width: 150px;">Read More</a>
               </div>
             </div>
           </section>
@@ -156,7 +160,7 @@
             <h1 id="skills-title" class="section-title">Skills</h1>
             <div class="skills-grid">
               <div class="skill-category">
-                <h3>Machine Learning</h3>
+                <h3><b>Machine Learning</b></h3>
                 <div class="skill-tags">
                   <span class="skill-tag">Reinforcement Learning</span>
                   <span class="skill-tag">Multi-armed Bandit</span>
@@ -165,7 +169,7 @@
                 </div>
               </div>
               <div class="skill-category">
-                <h3>Programming</h3>
+                <h3><b>Programming</b></h3>
                 <div class="skill-tags">
                   <span class="skill-tag">Python</span>
                   <span class="skill-tag">C/C++</span>
@@ -173,7 +177,7 @@
                 </div>
               </div>
               <div class="skill-category">
-                <h3>Algorithmic Design</h3>
+                <h3><b>Algorithmic Design</b></h3>
                 <div class="skill-tags">
                   <span class="skill-tag">Change Detection</span>
                   <span class="skill-tag">Optimization</span>
@@ -227,7 +231,7 @@
                 <!-- Recent 5 news items will be loaded here -->
               </div>
               <div class="news-actions">
-                <a href="news.html" class="btn">View All News</a>
+                <a href="news.html" class="btn" style="padding: 0.3rem 3rem; min-width: 150px;">View All News</a>
               </div>
             </div>
           </section>
@@ -307,12 +311,13 @@
               <!-- Selected project items will be loaded here -->
             </div>
             <div class="projects-actions">
-              <a href="projects.html" class="btn">View All Projects</a>
+              <a href="projects.html" class="btn" style="padding: 0.3rem 3rem; min-width: 150px;">View All Projects</a>
             </div>
           </section>
         </main>
       </div>
     </div>
+    
     
     <!-- Scripts -->
     <script src="scripts.js" defer></script>

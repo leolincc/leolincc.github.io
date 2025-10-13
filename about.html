@@ -100,112 +100,111 @@
               <li><a href="news.html" aria-label="News page">News</a></li>
               <li><a href="about.html" class="active" aria-label="About page">About</a></li>
               <li><a href="index.html#skills" aria-label="Skills section">Skills</a></li>
+              <li><a href="index.html#education" aria-label="Education section">Education</a></li>
               <li><a href="projects.html" aria-label="Projects page">Projects</a></li>
               <li><a href="research.html" aria-label="Research page">Research</a></li>
               <li>
                 <button class="theme-toggle" onclick="toggleTheme()" id="content-theme-toggle" aria-label="Toggle dark mode">
-                  <span id="content-theme-icon" aria-hidden="true">🌙</span>
+                  <span id="content-theme-icon" aria-hidden="true" class="emoji-fallback">🌙</span>
                 </button>
               </li>
             </ul>
           </div>
+          
+          <!-- Mobile hamburger menu -->
           <button class="hamburger-icon" onclick="toggleMenu()" aria-label="Toggle navigation menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
           </button>
           <div class="menu-links" role="menu">
+            <button class="close-btn" onclick="toggleMenu()" aria-label="Close menu">×</button>
             <li role="none"><a href="index.html" onclick="toggleMenu()" role="menuitem">Home</a></li>
             <li role="none"><a href="news.html" onclick="toggleMenu()" role="menuitem">News</a></li>
             <li role="none"><a href="about.html" class="active" onclick="toggleMenu()" role="menuitem">About</a></li>
             <li role="none"><a href="index.html#skills" onclick="toggleMenu()" role="menuitem">Skills</a></li>
+            <li role="none"><a href="index.html#education" onclick="toggleMenu()" role="menuitem">Education</a></li>
             <li role="none"><a href="projects.html" onclick="toggleMenu()" role="menuitem">Projects</a></li>
             <li role="none"><a href="research.html" onclick="toggleMenu()" role="menuitem">Research</a></li>
             <li role="none">
               <button class="theme-toggle" onclick="toggleMenu(); toggleTheme();" aria-label="Toggle dark mode">
-                <span aria-hidden="true">🌙</span>
-          </button>
+                <span aria-hidden="true" class="emoji-fallback">🌙</span>
+              </button>
             </li>
-        </div>
+          </div>
         </nav>
          <!-- Main Content -->
          <main class="main-content">
-           <!-- About Section -->
+           <!-- About Me Section -->
            <section id="about" aria-labelledby="about-title">
              <h1 id="about-title" class="section-title">About Me</h1>
              <div class="about-content">
-               <div class="about-intro">
-                 <h2>Introduction</h2>
-                 <p>
-                   I am a <strong>Master's graduate</strong> in Communication Engineering from National Yang Ming Chiao Tung University (NYCU), with a strong foundation in <strong>machine learning</strong> and <strong>embedded systems</strong>. My journey combines theoretical research with practical engineering applications.
-                 </p>
-               </div>
+               <p>
+                I'm Chia-Chun (Leo) Lin, a recent M.S. graduate in Communication Engineering from
+                National Yang Ming Chiao Tung University (NYCU). My research explored machine learning and
+                reinforcement learning, proposing an adaptive framework for decision-making in dynamic environments.
+              </p>
+              
+              <p>
+                During my master's studies, I developed expertise in <strong>multi-armed bandit problems</strong> and <strong>change detection algorithms</strong>, 
+                focusing on how to make intelligent decisions in environments that evolve over time. My thesis work 
+                introduced a novel framework that combines theoretical rigor with practical applicability, 
+                demonstrating how machine learning can solve real-world resource allocation challenges.
+              </p>
+              
+              <p>
+                I'm currently exploring my career direction, with a growing interest in <strong>algorithm design</strong> and
+                <strong>system / architecture thinking</strong> – connecting theory to practical system performance. 
+                I aspire to expand my skill tree in future work, continuously learning new domains and combining 
+                my existing knowledge to make meaningful contributions. I'm excited about exploring emerging 
+                technologies and applying my interdisciplinary background to solve complex challenges.
+              </p>
+              
+              <div class="resume-link" style="text-align: center;">
+                <a href="./assets/resume.pdf" class="btn" style="padding: 0.3rem 3rem; min-width: 150px;" target="_blank" rel="noopener noreferrer">View CV / Resume</a>
+              </div>
+             </div>
+           </section>
 
-               <div class="about-career">
-                 <h2>Career Path</h2>
-                 <p>
-                   I will soon begin my career as an <strong>Enterprise SSD Front-End Firmware Engineer</strong> at <em>Silicon Motion</em>, where I aim to bridge theoretical modeling with practical system implementation. This role allows me to apply my research background in reinforcement learning to real-world embedded systems challenges.
-                 </p>
-               </div>
+           <!-- Interests Section -->
+           <section id="interests" aria-labelledby="interests-title">
+             <h1 id="interests-title" class="section-title">Interests</h1>
+             <div class="interests-content">
+               <p>
+                I'm fascinated by how algorithms shape system behavior and efficiency.
+              </p>
+              
+              <p>My main interests lie in:</p>
+              
+              <ul class="interests-list">
+                <li><i class="fab fa-react"></i> Algorithm design and optimization</li>
+                <li><i class="fas fa-server"></i> System-level thinking and architecture</li>
+                <li><i class="fas fa-street-view"></i> Bridging theory with real-world applications</li>
+              </ul>
+             </div>
+           </section>
 
-               <div class="about-interests">
-                 <h2>Research Interests</h2>
-                 <div class="interests-grid">
-                   <div class="interest-category">
-                     <h3>Machine Learning</h3>
-                     <ul>
-                       <li>Reinforcement Learning</li>
-                       <li>Multi-arm Bandit Problems</li>
-                       <li>Change Detection Algorithms</li>
-                       <li>Resource Allocation</li>
-                     </ul>
-                   </div>
-                   
-                   <div class="interest-category">
-                     <h3>Embedded Systems</h3>
-                     <ul>
-                       <li>ARM Cortex-M Microcontrollers</li>
-                       <li>Real-time Operating Systems</li>
-                       <li>Firmware Development</li>
-                       <li>IoT Applications</li>
-                     </ul>
-                   </div>
-                   
-                   <div class="interest-category">
-                     <h3>Research Methods</h3>
-                     <ul>
-                       <li>Statistical Analysis</li>
-                       <li>Algorithm Design</li>
-                       <li>Performance Optimization</li>
-                       <li>System Modeling</li>
-                     </ul>
-                   </div>
-                 </div>
-               </div>
-
-               <div class="about-personal">
-                 <h2>Personal</h2>
-                 <p>
-                   When I'm not working on research or coding, I enjoy exploring new technologies, reading about the latest developments in machine learning, and contributing to open-source projects. I believe in continuous learning and staying updated with the rapidly evolving field of technology.
-                 </p>
-               </div>
-
-               <div class="about-contact">
-                 <h2>Get in Touch</h2>
-                 <p>
-                   I'm always interested in discussing new opportunities, research collaborations, or just having a conversation about technology and innovation. Feel free to reach out!
-                 </p>
-                 <div class="contact-actions">
-                   <a href="mailto:leolincc26@gmail.com" class="btn">Email Me</a>
-                   <a href="https://linkedin.com/in/chia-chun-lin-80501621b" class="btn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                   <a href="https://github.com/leolincc" class="btn" target="_blank" rel="noopener noreferrer">GitHub</a>
-                 </div>
-               </div>
+           <!-- Hobbies Section -->
+           <section id="hobbies" aria-labelledby="hobbies-title">
+             <h1 id="hobbies-title" class="section-title">Hobbies</h1>
+             <div class="hobbies-content">
+               <p>
+                I enjoy playing basketball and staying active – it helps me focus and think clearly.
+              </p>
+              
+              <p>
+                I also love chatting and exchanging ideas; if you'd like to connect, you'll find my contact links in the right sidebar. Always happy to talk! <span class="emoji-fallback">😊</span>
+              </p>
+              
+              <p>
+                I also enjoy traveling and exploring new environments, including the Work & Travel program at Yellowstone National Park (USA), which strengthened my adaptability and teamwork.
+              </p>
              </div>
            </section>
          </main>
       </div>
         </div>
+    
     <!-- Scripts -->
     <script src="scripts.js" defer></script>
   </body>

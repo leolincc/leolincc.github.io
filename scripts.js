@@ -20,6 +20,7 @@ function toggleMenu() {
     }
 }
 
+
 function closeMenuOnOutsideClick(event) {
     const menu = document.querySelector(".menu-links");
     const icon = document.querySelector(".hamburger-icon");
@@ -142,6 +143,7 @@ function handleScrollEffect() {
     navLogo.classList.remove('hidden');
   }
 }
+
 
 // Test function to check time logic
 function testTimeLogic() {
