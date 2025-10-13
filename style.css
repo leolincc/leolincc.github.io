@@ -9,6 +9,7 @@
   --text-secondary: #4a4a4a;
   --accent-color: #2d2d2d;
   --accent-hover: #1a1a1a;
+  --section-title-color: #e99577;
   --border-color: #e0e0e0;
   --shadow: rgba(0, 0, 0, 0.08);
 }
@@ -17,10 +18,11 @@
   /* Night Theme - 黑紫色調 */
   --bg-primary: #0a0a0a;
   --bg-secondary: #1a0f1a;
-  --text-primary: #e8d5f2;
+  --text-primary: #ffffff;
   --text-secondary: #c4a8d8;
   --accent-color: #9d4edd;
   --accent-hover: #7b2cbf;
+  --section-title-color: #e99577;
   --border-color: #2d1b2d;
   --shadow: rgba(0, 0, 0, 0.4);
 }
@@ -568,7 +570,7 @@ section {
 .section-title {
   font-size: 1.4rem;
   font-weight: 700;
-  color: #1e3a8a;
+  color: var(--section-title-color);
   text-align: left;
   margin-bottom: 0.8rem;
   margin-top: 0;
@@ -1501,6 +1503,20 @@ section {
     display: none;
   }
   
+  /* Desktop GitHub button - show full text */
+  .github-link {
+    padding: 0.3rem 1rem;
+    min-width: auto;
+  }
+  
+  /* Project title row with GitHub button */
+  .project-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+  
   .main-layout {
     max-width: 100%;
     margin: 0;
@@ -1540,6 +1556,20 @@ section {
   /* Hide profile section on desktop - use sidebar instead */
   .main-content section#profile {
     display: none;
+  }
+  
+  /* Desktop GitHub button - show full text */
+  .github-link {
+    padding: 0.3rem 1rem;
+    min-width: auto;
+  }
+  
+  /* Project title row with GitHub button */
+  .project-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
   }
   
   .main-layout {
