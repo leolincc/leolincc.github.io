@@ -5,7 +5,7 @@
   /* Day Theme - 白黑灰色調 */
   --bg-primary: #ffffff;
   --bg-secondary: #f5f5f5;
-  --text-primary: #1a1a1a;
+  --text-primary: #fffff0;
   --text-secondary: #4a4a4a;
   --accent-color: #2d2d2d;
   --accent-hover: #1a1a1a;
@@ -19,7 +19,7 @@
   --bg-primary: #0a0a0a;
   --bg-secondary: #1a0f1a;
   --text-primary: #ffffff;
-  --text-secondary: #c4a8d8;
+  --text-secondary: #ffffff;
   --accent-color: #9d4edd;
   --accent-hover: #7b2cbf;
   --section-title-color: #e99577;
@@ -246,6 +246,7 @@ body {
 }
 
 .location-section i {
+  color: var(--accent-color);
   font-size: 1rem;
 }
 
