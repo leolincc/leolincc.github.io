@@ -34,6 +34,7 @@ function closeMenuOnOutsideClick(event) {
     }
 }
 
+
 // Theme Management
 const ThemeManager = {
   init() {
