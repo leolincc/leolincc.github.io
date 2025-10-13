@@ -34,6 +34,35 @@ function closeMenuOnOutsideClick(event) {
     }
 }
 
+// Mobile profile toggle function
+function toggleProfile() {
+    const profileOverlay = document.getElementById("profile-overlay");
+    if (profileOverlay) {
+        profileOverlay.classList.toggle("open");
+    }
+}
+
+// Mobile profile scroll handling
+function handleMobileProfileScroll() {
+    const profileSection = document.querySelector('#profile');
+    const profileBtn = document.querySelector('.profile-btn-mobile');
+    
+    if (window.innerWidth <= 768 && profileSection && profileBtn) {
+        const rect = profileSection.getBoundingClientRect();
+        // More sensitive: show button when profile section is more than 50% out of view
+        const threshold = window.innerHeight * 0.5;
+        const isProfileMostlyVisible = rect.bottom > threshold;
+        
+        if (isProfileMostlyVisible) {
+            // Profile is mostly visible, hide button
+            profileBtn.classList.remove('visible');
+        } else {
+            // Profile is mostly out of view, show button
+            profileBtn.classList.add('visible');
+        }
+    }
+}
+
 
 // Theme Management
 const ThemeManager = {
@@ -171,9 +200,11 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Add scroll event listener for dynamic navigation
     window.addEventListener('scroll', handleScrollEffect);
+    window.addEventListener('scroll', handleMobileProfileScroll);
     
     // Initial check for scroll effect
     handleScrollEffect();
+    handleMobileProfileScroll();
     
     // Listen for system theme changes
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');

@@ -1298,6 +1298,24 @@ section {
   
   .content-topbar .profile-btn-mobile {
     display: none;
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+    z-index: 1001;
+  }
+  
+  .content-topbar .profile-btn-mobile.visible {
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   
   .content-topbar .page-title {
@@ -1307,11 +1325,55 @@ section {
   /* Show profile overlay when needed */
   .profile-overlay {
     display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--bg-primary);
+    z-index: 10000;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+  }
+  
+  .profile-overlay.open {
+    display: flex;
+  }
+  
+  .profile-overlay .close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .profile-overlay .close-btn:hover {
+    background: var(--bg-secondary);
+    color: var(--accent-color);
   }
   
   /* Mobile layout - hide sidebar, full screen sections */
   .sidebar {
     display: none;
+  }
+  
+  /* Profile section only visible on mobile */
+  .main-content section#profile {
+    display: flex;
   }
   
   .main-layout {
@@ -1434,6 +1496,11 @@ section {
 }
 
 @media (min-width: 769px) and (max-width: 1200px) {
+  /* Hide profile section on desktop - use sidebar instead */
+  .main-content section#profile {
+    display: none;
+  }
+  
   .main-layout {
     max-width: 100%;
     margin: 0;
@@ -1470,6 +1537,11 @@ section {
 }
 
 @media (min-width: 1201px) {
+  /* Hide profile section on desktop - use sidebar instead */
+  .main-content section#profile {
+    display: none;
+  }
+  
   .main-layout {
     padding: 0 10%;
   }
