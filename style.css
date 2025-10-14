@@ -475,7 +475,7 @@ body {
   justify-content: center;
   align-items: center;
   padding: 2rem;
-  padding-top: calc(10vh + 2rem); /* Account for top bar height (10vh) */
+  padding-top: 0 /* Account for top bar height (10vh) with more offset */
 }
 
 .profile-overlay.open {
@@ -1384,7 +1384,7 @@ section {
     justify-content: center;
     align-items: center;
     padding: 2rem;
-    padding-top: calc(10vh + 2rem); /* Account for top bar height (10vh) */
+    padding-top: 0; /* Account for top bar height (10vh) with more offset */
   }
   
   .profile-overlay.open {
@@ -1479,6 +1479,7 @@ section {
     text-align: center;
     align-items: center;
     justify-content: center;
+    padding-top: 0; /* Negative padding to move content higher */
   }
   
   .main-content section#profile .profile-content {
