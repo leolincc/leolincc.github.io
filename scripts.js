@@ -212,6 +212,9 @@ document.addEventListener('DOMContentLoaded', function() {
     window.addEventListener('resize', handleMobileProfileScroll);
     // Removed handleResearchAdvisorLayout - no longer needed
     
+    // Initialize tag colors with a small delay to ensure DOM is ready
+    setTimeout(initializeTagColors, 100);
+    
     // Initial checks
     handleScrollEffect();
     handleMobileProfileScroll();
@@ -302,3 +305,163 @@ function showCopyError() {
 }
 
 // Individual event handlers - restored for proper functionality
+
+// ===== SIMPLE TAG COLOR SYSTEM =====
+// Define skill categories and their colors (保持原顏色配置)
+const skillCategories = {
+  'Machine Learning & AI': {
+    day: { bg: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6', border: '#3b82f6' },
+    night: { bg: 'rgba(59, 130, 246, 0.2)', color: '#60a5fa', border: '#60a5fa' }
+  },
+  'Algorithm Design': {
+    day: { bg: 'rgba(190, 24, 93, 0.1)', color: '#be185d', border: '#be185d' },
+    night: { bg: 'rgba(190, 24, 93, 0.2)', color: '#ec4899', border: '#ec4899' }
+  },
+  'Communication & Networks': {
+    day: { bg: 'rgba(234, 179, 8, 0.1)', color: '#eab308', border: '#eab308' },
+    night: { bg: 'rgba(234, 179, 8, 0.2)', color: '#facc15', border: '#facc15' }
+  },
+  'Programming': {
+    day: { bg: 'rgba(34, 197, 94, 0.1)', color: '#22c55e', border: '#22c55e' },
+    night: { bg: 'rgba(34, 197, 94, 0.2)', color: '#4ade80', border: '#4ade80' }
+  }
+};
+
+// Skill mapping - 重新分類
+const skillToCategory = {
+  // Machine Learning & AI skills (Blue)
+  'Reinforcement Learning': 'Machine Learning & AI',
+  'Multi-armed Bandit': 'Machine Learning & AI',
+  'Restless Bandit': 'Machine Learning & AI',
+  'Adversarial Bandit': 'Machine Learning & AI',
+  'Markov Decision Processes': 'Machine Learning & AI',
+  
+  // Algorithm Design skills (Pink)
+  'Change Detection': 'Algorithm Design',
+  'Optimization': 'Algorithm Design',
+  'Resource Allocation': 'Algorithm Design',
+  'Mathematical Analysis': 'Algorithm Design',
+  'Non-stationary Environment': 'Algorithm Design',
+  'Image Processing': 'Algorithm Design',
+  'Image Compression': 'Algorithm Design',
+  'Huffman Code': 'Algorithm Design',
+  
+  // Communication & Networks skills (Yellow)
+  'Communication Systems': 'Communication & Networks',
+  'Wireless Communication': 'Communication & Networks',
+  'Queueing Theory': 'Communication & Networks',
+  'Digital Signal Processing': 'Communication & Networks',
+  'Coding Theory': 'Communication & Networks',
+  'Stochastic Processes': 'Communication & Networks',
+  'Network Protocols': 'Communication & Networks',
+  'Signal Processing': 'Communication & Networks',
+  'Data Transmission': 'Communication & Networks',
+  
+  // Programming skills (Green) - 只放程式語言
+  'Python': 'Programming',
+  'C': 'Programming',
+  'MATLAB': 'Programming',
+  'Data Structure': 'Programming',
+};
+
+function initializeTagColors() {
+  // Get all tags in education, research, and projects sections
+  const allTags = document.querySelectorAll('.education-tags .tag, .research-tags .tag, .project-tags .tag');
+  
+  allTags.forEach(tag => {
+    const tagText = tag.textContent.trim();
+    const category = skillToCategory[tagText];
+    
+    if (category && skillCategories[category]) {
+      applyTagColor(tag, category);
+    }
+  });
+  
+  // Update skills section with actual used tags
+  updateSkillsSection();
+}
+
+function updateSkillsSection() {
+  // Get all unique tags from education, research, and projects
+  const allTags = document.querySelectorAll('.education-tags .tag, .research-tags .tag, .project-tags .tag');
+  const usedTags = new Set();
+  
+  allTags.forEach(tag => {
+    usedTags.add(tag.textContent.trim());
+  });
+  
+  // Group tags by category
+  const tagsByCategory = {
+    'Machine Learning & AI': [],
+    'Algorithm Design': [],
+    'Communication & Networks': [],
+    'Programming': []
+  };
+  
+  usedTags.forEach(tagText => {
+    const category = skillToCategory[tagText];
+    if (category && tagsByCategory[category]) {
+      tagsByCategory[category].push(tagText);
+    }
+  });
+  
+  // Update each skill category with actual used tags
+  const skillCategories = document.querySelectorAll('.skill-category');
+  skillCategories.forEach((category, index) => {
+    const categoryNames = ['Machine Learning & AI', 'Algorithm Design', 'Communication & Networks', 'Programming'];
+    const categoryName = categoryNames[index];
+    const usedTagsInCategory = tagsByCategory[categoryName] || [];
+    
+    const skillTagsContainer = category.querySelector('.skill-tags');
+    if (skillTagsContainer && usedTagsInCategory.length > 0) {
+      // Clear existing tags
+      skillTagsContainer.innerHTML = '';
+      
+      // Add all actual used tags (no limit for skills section)
+      usedTagsInCategory.forEach(tagText => {
+        const tagElement = document.createElement('span');
+        tagElement.className = 'skill-tag';
+        tagElement.textContent = tagText;
+        
+        // Apply the correct color to the skill tag
+        const tagCategory = skillToCategory[tagText];
+        if (tagCategory) {
+          applyTagColor(tagElement, tagCategory);
+        }
+        
+        skillTagsContainer.appendChild(tagElement);
+      });
+    }
+  });
+}
+
+function applyTagColor(tag, category) {
+  const isNightMode = document.documentElement.getAttribute('data-theme') === 'night';
+  const colors = isNightMode ? skillCategories[category].night : skillCategories[category].day;
+  
+  // Use !important to override any CSS
+  tag.style.setProperty('background', colors.bg, 'important');
+  tag.style.setProperty('color', colors.color, 'important');
+  tag.style.setProperty('border-color', colors.border, 'important');
+  tag.style.setProperty('border', `1px solid ${colors.border}`, 'important');
+}
+
+// Update tag colors when theme changes
+function updateTagColors() {
+  const allTags = document.querySelectorAll('.education-tags .tag, .research-tags .tag, .project-tags .tag');
+  
+  allTags.forEach(tag => {
+    const tagText = tag.textContent.trim();
+    const category = skillToCategory[tagText];
+    
+    if (category && skillCategories[category]) {
+      applyTagColor(tag, category);
+    }
+  });
+  
+  // Update skills section with actual used tags
+  updateSkillsSection();
+}
+
+// Listen for theme changes
+document.addEventListener('themeChanged', updateTagColors);

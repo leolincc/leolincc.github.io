@@ -672,7 +672,7 @@ section {
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 1rem;
   margin-top: 1rem;
 }
@@ -708,6 +708,59 @@ section {
   background: var(--accent-color);
   color: white;
   transform: translateY(-2px);
+}
+
+/* ===== SKILL TAGS - DIFFERENT COLORS FOR DIFFERENT CATEGORIES ===== */
+/* Machine Learning Tags - Blue Theme */
+.skill-category:nth-child(1) .skill-tag {
+  background: rgba(59, 130, 246, 0.1); /* Blue background */
+  color: #3b82f6; /* Blue text */
+  border: 1px solid #3b82f6;
+}
+
+[data-theme="night"] .skill-category:nth-child(1) .skill-tag {
+  background: rgba(59, 130, 246, 0.2); /* Darker blue background for night */
+  color: #60a5fa; /* Lighter blue text for night */
+  border-color: #60a5fa;
+}
+
+/* Programming Tags - Green Theme */
+.skill-category:nth-child(2) .skill-tag {
+  background: rgba(34, 197, 94, 0.1); /* Green background */
+  color: #22c55e; /* Green text */
+  border: 1px solid #22c55e;
+}
+
+[data-theme="night"] .skill-category:nth-child(2) .skill-tag {
+  background: rgba(34, 197, 94, 0.2); /* Darker green background for night */
+  color: #4ade80; /* Lighter green text for night */
+  border-color: #4ade80;
+}
+
+/* Algorithmic Design Tags - Dark Pink Theme */
+.skill-category:nth-child(3) .skill-tag {
+  background: rgba(190, 24, 93, 0.1); /* Dark pink background */
+  color: #be185d; /* Dark pink text */
+  border: 1px solid #be185d;
+}
+
+[data-theme="night"] .skill-category:nth-child(3) .skill-tag {
+  background: rgba(190, 24, 93, 0.2); /* Darker dark pink background for night */
+  color: #ec4899; /* Lighter dark pink text for night */
+  border-color: #ec4899;
+}
+
+/* Communication System Tags - Yellow Theme */
+.skill-category:nth-child(4) .skill-tag {
+  background: rgba(234, 179, 8, 0.1); /* Yellow background */
+  color: #eab308; /* Yellow text */
+  border: 1px solid #eab308;
+}
+
+[data-theme="night"] .skill-category:nth-child(4) .skill-tag {
+  background: rgba(234, 179, 8, 0.2); /* Darker yellow background for night */
+  color: #facc15; /* Lighter yellow text for night */
+  border-color: #facc15;
 }
 
 /* General tag styles for education, research, projects */
@@ -750,9 +803,9 @@ section {
   scrollbar-color: var(--accent-color) transparent;
 }
 
+/* ===== RESEARCH TAGS - DYNAMIC COLORS BASED ON SKILLS ===== */
+/* Research tags - Colors set by JavaScript based on skill categories */
 .research-tags .tag {
-  background: var(--bg-secondary);
-  color: var(--text-primary);
   padding: 0.25rem 0.5rem;
   border-radius: 4px;
   font-size: 0.75rem;
@@ -761,6 +814,7 @@ section {
   display: inline-block;
   white-space: nowrap;
   flex-shrink: 0;
+  border: 1px solid;
 }
 
 .research-tags .tag:hover {
@@ -934,10 +988,9 @@ section {
   border-bottom-color: var(--accent-color);
 }
 
-/* Education section hashtag styles */
+/* ===== EDUCATION TAGS - DYNAMIC COLORS BASED ON SKILLS ===== */
+/* Education section hashtag styles - Colors set by JavaScript based on skill categories */
 .education-tags .tag {
-  background: var(--bg-secondary);
-  color: var(--text-primary);
   padding: 0.3rem 0.6rem;
   border-radius: 4px;
   font-size: 0.8rem;
@@ -947,6 +1000,7 @@ section {
   margin: 0.2rem;
   white-space: nowrap;
   flex-shrink: 0;
+  border: 1px solid;
 }
 
 .education-tags .tag:hover {
@@ -955,10 +1009,9 @@ section {
   transform: translateY(-1px);
 }
 
-/* Project section hashtag styles */
+/* ===== PROJECT TAGS - DYNAMIC COLORS BASED ON SKILLS ===== */
+/* Project section hashtag styles - Colors set by JavaScript based on skill categories */
 .project-tags .tag {
-  background: var(--bg-secondary);
-  color: var(--text-primary);
   padding: 0.3rem 0.6rem;
   border-radius: 4px;
   font-size: 0.8rem;
@@ -968,6 +1021,7 @@ section {
   margin: 0.2rem;
   white-space: nowrap;
   flex-shrink: 0;
+  border: 1px solid;
 }
 
 .project-tags .tag:hover {
