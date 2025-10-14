@@ -1009,6 +1009,11 @@ section {
   transform: translateY(-1px);
 }
 
+/* Education university names - white color */
+.education-timeline em {
+  color: white !important;
+}
+
 /* ===== PROJECT TAGS - DYNAMIC COLORS BASED ON SKILLS ===== */
 /* Project section hashtag styles - Colors set by JavaScript based on skill categories */
 .project-tags .tag {
