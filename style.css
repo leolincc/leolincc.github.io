@@ -435,6 +435,11 @@ body {
   background: var(--accent-color);
 }
 
+/* Night mode hamburger icon color */
+[data-theme="night"] .content-topbar .hamburger-icon span {
+  background: var(--accent-color) !important;
+}
+
 /* Mobile Menu */
 .content-topbar .menu-links {
   position: fixed;
@@ -496,6 +501,16 @@ body {
 .content-topbar .profile-btn-mobile:hover {
   background: var(--bg-secondary);
   color: var(--accent-color);
+}
+
+/* Night mode profile button color */
+[data-theme="night"] .content-topbar .profile-btn-mobile {
+  color: var(--accent-color) !important;
+}
+
+/* Night mode profile button icon color */
+[data-theme="night"] .content-topbar .profile-btn-mobile i {
+  color: var(--accent-color) !important;
 }
 
 /* Mobile profile overlay */
