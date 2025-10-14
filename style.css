@@ -475,6 +475,7 @@ body {
   justify-content: center;
   align-items: center;
   padding: 2rem;
+  padding-top: calc(50vh - 200px + 75px);
 }
 
 .profile-overlay.open {
@@ -678,9 +679,12 @@ section {
 
 .education-tags, .project-tags {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.3rem;
   margin: 0.5rem 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-color) transparent;
 }
 
 .research-tags {
@@ -690,6 +694,8 @@ section {
   margin: 0.5rem 0;
   overflow-x: auto;
   padding-bottom: 0.2rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-color) transparent;
 }
 
 .research-tags .tag {
@@ -709,6 +715,37 @@ section {
   background: var(--accent-color);
   color: white;
   transform: translateY(-1px);
+}
+
+/* Education title styling - normal font weight */
+.education-timeline h3 {
+  font-weight: normal;
+}
+
+/* Custom scrollbar for all tag containers */
+.education-tags::-webkit-scrollbar,
+.project-tags::-webkit-scrollbar,
+.research-tags::-webkit-scrollbar {
+  height: 4px;
+}
+
+.education-tags::-webkit-scrollbar-track,
+.project-tags::-webkit-scrollbar-track,
+.research-tags::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.education-tags::-webkit-scrollbar-thumb,
+.project-tags::-webkit-scrollbar-thumb,
+.research-tags::-webkit-scrollbar-thumb {
+  background: var(--accent-color);
+  border-radius: 2px;
+}
+
+.education-tags::-webkit-scrollbar-thumb:hover,
+.project-tags::-webkit-scrollbar-thumb:hover,
+.research-tags::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-hover);
 }
 
 /* Research specific styles */
@@ -870,6 +907,8 @@ section {
   transition: all 0.3s ease;
   display: inline-block;
   margin: 0.2rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .education-tags .tag:hover {
@@ -889,6 +928,8 @@ section {
   transition: all 0.3s ease;
   display: inline-block;
   margin: 0.2rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .project-tags .tag:hover {
@@ -944,7 +985,8 @@ section {
 }
 
 .project-title-section .project-tags {
-  margin-top: 0.5rem;
+  margin-top: 0.3rem;
+  margin-bottom: 0.3rem;
 }
 
 .project-links {
@@ -959,6 +1001,21 @@ section {
 .research-item.featured {
   border: 2px solid var(--accent-color);
   background: var(--bg-secondary);
+}
+
+/* Research item title styling */
+.research-item h3 {
+  color: var(--text-primary);
+}
+
+[data-theme="night"] .research-item h3 {
+  color: #9d4edd;
+}
+
+/* Night mode bold text styling */
+[data-theme="night"] strong,
+[data-theme="night"] b {
+  color: #9d4edd;
 }
 
 .research-header {
@@ -1300,7 +1357,7 @@ section {
   }
   
   .content-topbar .profile-btn-mobile {
-    display: none;
+    display: flex;
     position: absolute;
     top: 1rem;
     left: 1rem;
@@ -1313,6 +1370,8 @@ section {
     transition: all 0.3s ease;
     font-size: 1.2rem;
     z-index: 1001;
+    align-items: center;
+    justify-content: center;
   }
   
   .content-topbar .profile-btn-mobile.visible {
@@ -1339,6 +1398,7 @@ section {
     justify-content: center;
     align-items: center;
     padding: 2rem;
+    padding-top: calc(50vh - 200px + 75px);
   }
   
   .profile-overlay.open {
@@ -1454,6 +1514,16 @@ section {
   .github-link {
     padding: 0.5rem;
     min-width: auto;
+  }
+  
+  /* Mobile GitHub button - hide text, show only icon */
+  .github-link {
+    font-size: 0;
+  }
+  
+  .github-link i {
+    font-size: 1rem;
+    margin: 0;
   }
   
   /* Skills section - one category per row */
@@ -1693,5 +1763,66 @@ section {
   
   .timeline-content p {
     font-size: 0.8rem;
+  }
+  
+  /* Mobile education tags - allow two rows */
+  .education-tags {
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+  }
+  
+  .education-tags .tag {
+    flex-shrink: 1 !important;
+    white-space: nowrap !important;
+  }
+  
+  /* Mobile research advisor - new responsive format */
+  .research-advisor-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  
+  .advisor-line,
+  .collaborators-line {
+    display: block;
+    line-height: 1.4;
+  }
+}
+
+/* Desktop: single line with semicolon separator */
+.research-advisor {
+  display: inline;
+}
+
+.research-advisor .advisor-section::after {
+  content: "; ";
+}
+
+/* Mobile: separate lines with professor name alignment */
+@media (max-width: 768px) {
+  .research-advisor {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  
+  .advisor-section,
+  .collaborators-section {
+    display: flex;
+    align-items: flex-start;
+  }
+  
+  .advisor-section b,
+  .collaborators-section b {
+    display: inline-block;
+    min-width: 4rem;
+    margin-right: 0.3rem;
+    flex-shrink: 0;
+  }
+  
+  .collaborators-section {
+    white-space: normal;
+    word-break: keep-all;
   }
 }

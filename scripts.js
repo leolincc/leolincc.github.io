@@ -47,17 +47,20 @@ function handleMobileProfileScroll() {
     const profileSection = document.querySelector('#profile');
     const profileBtn = document.querySelector('.profile-btn-mobile');
     
-    if (window.innerWidth <= 768 && profileSection && profileBtn) {
-        const rect = profileSection.getBoundingClientRect();
-        // More sensitive: show button when profile section is more than 50% out of view
-        const threshold = window.innerHeight * 0.5;
-        const isProfileMostlyVisible = rect.bottom > threshold;
-        
-        if (isProfileMostlyVisible) {
-            // Profile is mostly visible, hide button
-            profileBtn.classList.remove('visible');
+    if (window.innerWidth <= 768 && profileBtn) {
+        if (profileSection) {
+            // On index.html - show/hide based on profile section visibility
+            const rect = profileSection.getBoundingClientRect();
+            const threshold = window.innerHeight * 0.5;
+            const isProfileMostlyVisible = rect.bottom > threshold;
+            
+            if (isProfileMostlyVisible) {
+                profileBtn.classList.remove('visible');
+            } else {
+                profileBtn.classList.add('visible');
+            }
         } else {
-            // Profile is mostly out of view, show button
+            // On other pages (about, news, projects, research) - always show
             profileBtn.classList.add('visible');
         }
     }
