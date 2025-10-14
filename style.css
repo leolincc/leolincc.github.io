@@ -475,7 +475,7 @@ body {
   justify-content: center;
   align-items: center;
   padding: 2rem;
-  padding-top: calc(50vh - 200px + 75px);
+  padding-top: calc(10vh + 2rem); /* Account for top bar height (10vh) */
 }
 
 .profile-overlay.open {
@@ -791,19 +791,12 @@ section {
   transform: translateY(-1px);
 }
 
-/* Two-column layout for overview and focus */
+/* Two-column layout for overview and focus - consolidated */
 .research-overview-focus-container {
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 2rem;
   margin-bottom: 2rem;
-}
-
-@media (max-width: 768px) {
-  .research-overview-focus-container {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
 }
 
 .research-overview h2 {
@@ -858,19 +851,12 @@ section {
   transform: translateY(-1px);
 }
 
-/* Two-column layout for overview and focus */
+/* Two-column layout for overview and focus - consolidated */
 .research-overview-focus-container {
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 2rem;
   margin-bottom: 2rem;
-}
-
-@media (max-width: 768px) {
-  .research-overview-focus-container {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
 }
 
 .research-advisor, .research-abstract, .research-publication, .research-poster {
@@ -1357,7 +1343,7 @@ section {
   }
   
   .content-topbar .profile-btn-mobile {
-    display: flex;
+    display: none; /* Hidden by default */
     position: absolute;
     top: 1rem;
     left: 1rem;
@@ -1398,7 +1384,7 @@ section {
     justify-content: center;
     align-items: center;
     padding: 2rem;
-    padding-top: calc(50vh - 200px + 75px);
+    padding-top: calc(10vh + 2rem); /* Account for top bar height (10vh) */
   }
   
   .profile-overlay.open {
@@ -1776,53 +1762,102 @@ section {
     white-space: nowrap !important;
   }
   
-  /* Mobile research advisor - new responsive format */
-  .research-advisor-mobile {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
+  /* Mobile research advisor - consolidated with main rules */
+}
+
+/* Research advisor layout */
+.research-advisor {
+  display: block;
+  white-space: normal;
+  word-break: keep-all;
+}
+
+.research-advisor b {
+  display: inline-block;
+  min-width: 4rem;
+  margin-right: 0.3rem;
+  flex-shrink: 0;
+}
+
+/* Consolidated mobile styles */
+@media (max-width: 768px) {
+  .research-overview-focus-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
   
-  .advisor-line,
-  .collaborators-line {
-    display: block;
-    line-height: 1.4;
+  .main-layout {
+    flex-direction: column;
   }
-}
-
-/* Desktop: single line with semicolon separator */
-.research-advisor {
-  display: inline;
-}
-
-.research-advisor .advisor-section::after {
-  content: "; ";
-}
-
-/* Mobile: separate lines with professor name alignment */
-@media (max-width: 768px) {
+  
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
   .research-advisor {
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
   }
   
-  .advisor-section,
-  .collaborators-section {
+  .research-advisor .semicolon {
+    display: none;
+  }
+  
+  .research-advisor .advisor-line,
+  .research-advisor .collaborators-line {
     display: flex;
     align-items: flex-start;
   }
   
-  .advisor-section b,
-  .collaborators-section b {
+  .research-advisor .advisor-line b,
+  .research-advisor .collaborators-line b {
     display: inline-block;
     min-width: 4rem;
     margin-right: 0.3rem;
     flex-shrink: 0;
   }
   
-  .collaborators-section {
+  .research-advisor .prof1,
+  .research-advisor .prof2 {
+    display: inline-block;
+    white-space: nowrap;
+    word-break: keep-all;
+  }
+  
+  .research-advisor .prof2 {
+    margin-left: 0.5rem;
+  }
+  
+  /* Research advisor mobile layout */
+  .research-advisor {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  
+  .research-advisor .separator {
+    display: none; /* Hide semicolon in mobile */
+  }
+  
+  .research-advisor .advisor-part,
+  .research-advisor .collaborators-part {
+    display: flex;
+    align-items: flex-start;
+  }
+  
+  .research-advisor .advisor-part b,
+  .research-advisor .collaborators-part b {
+    display: inline-block;
+    min-width: 4rem;
+    margin-right: 0.3rem;
+    flex-shrink: 0;
+  }
+  
+  .research-advisor .collaborators-part {
     white-space: normal;
     word-break: keep-all;
   }
+  
+  /* Natural text wrapping with word boundaries */
 }

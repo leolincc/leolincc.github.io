@@ -42,19 +42,21 @@ function toggleProfile() {
     }
 }
 
-// Mobile profile scroll handling
+// Mobile profile scroll handling - fixed logic
 function handleMobileProfileScroll() {
     const profileSection = document.querySelector('#profile');
     const profileBtn = document.querySelector('.profile-btn-mobile');
     
-    if (window.innerWidth <= 768 && profileBtn) {
+    if (!profileBtn) return;
+    
+    if (window.innerWidth <= 768) {
         if (profileSection) {
             // On index.html - show/hide based on profile section visibility
             const rect = profileSection.getBoundingClientRect();
-            const threshold = window.innerHeight * 0.5;
-            const isProfileMostlyVisible = rect.bottom > threshold;
+            const threshold = window.innerHeight * 0.3; // More sensitive threshold
+            const isProfileVisible = rect.bottom > threshold;
             
-            if (isProfileMostlyVisible) {
+            if (isProfileVisible) {
                 profileBtn.classList.remove('visible');
             } else {
                 profileBtn.classList.add('visible');
@@ -63,6 +65,9 @@ function handleMobileProfileScroll() {
             // On other pages (about, news, projects, research) - always show
             profileBtn.classList.add('visible');
         }
+    } else {
+        // Desktop - hide profile button
+        profileBtn.classList.remove('visible');
     }
 }
 
@@ -201,11 +206,13 @@ document.addEventListener('DOMContentLoaded', function() {
     // Check time every hour and update theme if needed
     setInterval(checkTimeAndUpdateTheme, 60 * 60 * 1000); // Check every hour
     
-    // Add scroll event listener for dynamic navigation
+    // Event listeners - restored individual handlers
     window.addEventListener('scroll', handleScrollEffect);
     window.addEventListener('scroll', handleMobileProfileScroll);
+    window.addEventListener('resize', handleMobileProfileScroll);
+    // Removed handleResearchAdvisorLayout - no longer needed
     
-    // Initial check for scroll effect
+    // Initial checks
     handleScrollEffect();
     handleMobileProfileScroll();
     
@@ -293,3 +300,5 @@ function showCopyError() {
     btn.style.color = '';
   }, 2000);
 }
+
+// Individual event handlers - restored for proper functionality
