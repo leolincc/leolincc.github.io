@@ -1004,6 +1004,12 @@ section {
   color: #9d4edd;
 }
 
+/* Night mode italic text styling */
+[data-theme="night"] em,
+[data-theme="night"] i {
+  color: #f0f0ff; /* Slightly purple-tinted white */
+}
+
 .research-header {
   display: flex;
   justify-content: space-between;
@@ -1479,7 +1485,9 @@ section {
     text-align: center;
     align-items: center;
     justify-content: center;
-    padding-top: 0; /* Negative padding to move content higher */
+    min-height: calc(100vh - 10vh); /* Account for top bar height */
+    display: flex;
+    flex-direction: column;
   }
   
   .main-content section#profile .profile-content {
