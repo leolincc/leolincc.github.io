@@ -2,29 +2,44 @@
 
 /* CSS Variables - 固定主題色彩 */
 :root {
-  /* Day Theme - 白黑灰色調 */
+  /* Day Theme - 白黑灰色調 (原則上小幅保留) */
   --bg-primary: #ffffff;
-  --bg-secondary: #f5f5f5;
-  --text-primary: #1a1a1a;
-  --text-secondary: #4a4a4a;
-  --accent-color: #2d2d2d;
+  --bg-secondary: #f5f5f5;        /* card / section 背景 */
+  --text-primary: #1a1a1a;        /* 主要文字 */
+  --text-secondary: #4a4a4a;      /* 次級文字 / 輔助說明 */
+  --accent-color: #2d2d2d;        /* 主要強調色 (你可換成品牌色) */
   --accent-hover: #1a1a1a;
-  --section-title-color: #e99577;
+  --link-color: #0b66ff;          /* 連結顏色 (比純黑更醒目) */
+  --link-hover: #0048c6;
+  --section-title-color: #e99577; /* 保留 */
   --border-color: #e0e0e0;
   --shadow: rgba(0, 0, 0, 0.08);
+
+  /* 可選：表單、code 塊顏色 */
+  --input-bg: #ffffff;
+  --input-border: #dcdcdc;
+  --code-bg: #f6f7f9;
 }
 
 [data-theme="night"] {
-  /* Night Theme - 黑紫色調 */
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #1a0f1a;
-  --text-primary: #fffff0;
-  --text-secondary: #ffffff;
-  --accent-color: #9d4edd;
-  --accent-hover: #7b2cbf;
-  --section-title-color: #e99577;
-  --border-color: #2d1b2d;
-  --shadow: rgba(0, 0, 0, 0.4);
+  /* Night Theme - 深色基底 + 紫色點綴 (調整後更可讀) */
+  --bg-primary: #121212;          /* 頁面主背景 */
+  --bg-secondary: #141218;        /* 卡片 / 區塊背景：比主背景深一點或同層次 */
+  --text-primary: #E6E6E6;        /* 主要文字 (淺灰白，舒適) */
+  --text-secondary: #BFBFBF;      /* 次級文字 (比主文字暗一階) */
+  --accent-color: #9d4edd;        /* 主要紫色強調 (ok) */
+  --accent-hover: #7b2cbf;        /* hover 深一點，明顯但不刺眼 */
+  --link-color: #8ec5ff;          /* 夜間可讀的連結色（偏亮藍，與紫配） */
+  --link-hover: #6fb0ff;
+  --section-title-color: #e99577; /* 保留 */
+  /* 邊框使用非常淺的半透明白，能在深底上看得見但不搶 */
+  --border-color: rgba(255,255,255,0.06);
+  /* 更強的陰影在深色背景下看起來更自然 */
+  --shadow: rgba(0, 0, 0, 0.6);
+
+  --input-bg: #161217;
+  --input-border: rgba(255,255,255,0.06);
+  --code-bg: #0f0b12;
 }
 
 /* Reset and Base Styles */
@@ -147,8 +162,16 @@ body {
 .chinese-name {
   font-size: 1.2rem;
   color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+  font-family: "Computer Modern Sans", "Arial", sans-serif;
+}
+
+.profile-title {
+  font-size: 1rem;
+  color: #5a5a5a; /* Iron gray for both day and night mode */
   margin-bottom: 2rem;
   font-family: "Computer Modern Sans", "Arial", sans-serif;
+  font-weight: 700;
 }
 
 /* Action Buttons - 固定布局 */

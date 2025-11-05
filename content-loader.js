@@ -1,5 +1,6 @@
 // Content Loader for Index Page
 // Loads recent news, selected research, and selected projects
+// Also loads profile template for all pages
 
 class ContentLoader {
     constructor() {
@@ -8,8 +9,49 @@ class ContentLoader {
 
     init() {
         document.addEventListener('DOMContentLoaded', () => {
+            this.loadProfile();
             this.loadFeaturedContent();
         });
+    }
+
+    async loadProfile() {
+        try {
+            const response = await fetch('profile-template.html');
+            const html = await response.text();
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+            
+            // Load sidebar profile
+            const sidebarTemplate = doc.querySelector('aside.sidebar');
+            const sidebarPlaceholder = document.querySelector('#profile-sidebar-placeholder');
+            if (sidebarTemplate && sidebarPlaceholder) {
+                sidebarPlaceholder.outerHTML = sidebarTemplate.outerHTML;
+            }
+            
+            // Load mobile profile overlay content (keep overlay structure)
+            // Find profile-info that is not inside sidebar or profile-content
+            const allProfileInfo = doc.querySelectorAll('.profile-info');
+            let overlayContentTemplate = null;
+            for (const profileInfo of allProfileInfo) {
+                if (!profileInfo.closest('aside.sidebar') && !profileInfo.closest('.profile-content')) {
+                    overlayContentTemplate = profileInfo;
+                    break;
+                }
+            }
+            const overlayPlaceholder = document.querySelector('#profile-overlay-placeholder');
+            if (overlayContentTemplate && overlayPlaceholder) {
+                overlayPlaceholder.innerHTML = overlayContentTemplate.outerHTML;
+            }
+            
+            // Load main content profile section (for index.html)
+            const profileContentTemplate = doc.querySelector('.profile-content');
+            const profileContentPlaceholder = document.querySelector('#profile-content-placeholder');
+            if (profileContentTemplate && profileContentPlaceholder) {
+                profileContentPlaceholder.outerHTML = profileContentTemplate.outerHTML;
+            }
+        } catch (error) {
+            console.error('Error loading profile:', error);
+        }
     }
 
     async loadFeaturedContent() {
