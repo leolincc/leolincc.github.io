@@ -1,3 +1,42 @@
 {
-    "liveServer.settings.port": 5501
+    "liveServer.settings.port": 5501,
+    
+    // VSCode 标准编辑器行为设置
+    "editor.suggestSelection": "first",
+    "editor.wordBasedSuggestions": "matchingDocuments",
+    "editor.quickSuggestions": {
+        "other": true,
+        "comments": false,
+        "strings": false
+    },
+    "editor.acceptSuggestionOnCommitCharacter": true,
+    "editor.acceptSuggestionOnEnter": "on",
+    "editor.tabCompletion": "on",
+    "editor.suggest.localityBonus": true,
+    "editor.suggest.shareSuggestSelections": true,
+    "editor.suggest.filterGraceful": true,
+    "editor.suggest.showStatusBar": true,
+    "editor.suggest.preview": true,
+    "editor.suggest.insertMode": "insert",
+    
+    // 格式化设置（VSCode 标准）
+    "editor.formatOnSave": false,
+    "editor.formatOnPaste": false,
+    "editor.formatOnType": false,
+    
+    // 编辑器外观和行为
+    "editor.minimap.enabled": true,
+    "editor.bracketPairColorization.enabled": true,
+    "editor.guides.bracketPairs": true,
+    "editor.renderWhitespace": "selection",
+    "editor.cursorBlinking": "smooth",
+    "editor.cursorSmoothCaretAnimation": "on",
+    
+    // 文件相关
+    "files.autoSave": "off",
+    "files.trimTrailingWhitespace": false,
+    "files.insertFinalNewline": false,
+    
+    // 保留 Cursor AI 功能（不设置禁用选项）
+    // Cursor AI 功能会继续工作
 }
